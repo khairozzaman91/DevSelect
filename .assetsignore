@@ -1,2 +1,6 @@
 worker.js
 wrangler.jsonc
+.env
+.env.*
+.git
+.wrangler
