@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "devselect",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/sitemap.xml"
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
