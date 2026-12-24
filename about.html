@@ -1,1 +1,83 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About DevSelect</title><link rel="stylesheet" href="styles.css"></head><body><header class="site-header"><a class="logo" href="index.html">Dev<span>Select</span></a><nav><a href="index.html">Discover</a><a href="about.html">About</a><a href="disclosure.html">Disclosure</a></nav></header><main class="content-page"><p class="eyebrow">ABOUT US</p><h1>Less noise. Better choices.</h1><p class="lead">DevSelect is a focused recommendation resource for people who build software and care about the tools they use.</p><h2>What we cover</h2><p>Our collection is limited to software and developer tools, coding and programming books, developer gadgets, and setup accessories. We aim to explain what a product does, who may benefit from it, and what to consider before choosing it.</p><h2>How recommendations are presented</h2><p>We organize useful product information into clear summaries, features, advantages, limitations and compatibility notes. Product details can change, so always confirm current specifications and terms with the provider or retailer.</p><h2>Our approach</h2><p>We aim to be practical and transparent. We do not claim that every product has been personally tested. We avoid fabricated ratings, unsupported performance claims and misleading guarantees.</p><a class="button button-dark" href="index.html">Explore recommendations ↗</a></main><footer><a class="logo" href="index.html">Dev<span>Select</span></a><p>Smart Picks for Developers.</p><a href="disclosure.html">Affiliate Disclosure</a><small>© <span data-year></span> DevSelect.</small></footer><script>document.querySelector('[data-year]').textContent=new Date().getFullYear()</script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About DevSelect</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container navbar">
+    <a href="index.html" class="logo">Dev<span>Select</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Discover</a>
+      <a href="about.html" class="active">About</a>
+      <a href="disclosure.html">Disclosure</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container static-page">
+
+  <span class="eyebrow">ABOUT US</span>
+
+  <h1>Helping Developers Discover Better Tools</h1>
+
+  <p>
+    DevSelect is a product recommendation website focused
+    on software, programming books, developer gadgets
+    and workspace accessories.
+  </p>
+
+  <p>
+    Our goal is to help developers discover useful products
+    that may support their learning, productivity and
+    development workflow.
+  </p>
+
+  <h2>What We Cover</h2>
+
+  <ul class="detail-list">
+    <li>Software and developer tools</li>
+    <li>Programming and technical books</li>
+    <li>Developer gadgets</li>
+    <li>Workspace and setup accessories</li>
+  </ul>
+
+  <h2>Our Approach</h2>
+
+  <p>
+    We aim to provide clear product information, useful
+    features and practical considerations so visitors
+    can make informed decisions.
+  </p>
+
+  <p>
+    Product availability, features and specifications
+    may change. Always check the merchant's website
+    for the latest information.
+  </p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-content">
+    <a href="index.html" class="logo">Dev<span>Select</span></a>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="disclosure.html">Disclosure</a>
+    </div>
+    <p>© <span data-year></span> DevSelect.</p>
+  </div>
+</footer>
+
+<script type="module">
+  import { setYears } from "./js/helpers.js";
+  setYears();
+</script>
+
+</body>
+</html>

@@ -1,1 +1,171 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="DevSelect product recommendation"><title>Product — DevSelect</title><link rel="stylesheet" href="styles.css"></head><body><header class="site-header"><a class="logo" href="index.html">Dev<span>Select</span></a><nav><a href="index.html">Discover</a><a href="about.html">About</a><a href="disclosure.html">Disclosure</a><a class="nav-admin" href="admin.html">Admin</a></nav></header><main class="detail-main"><a class="back-link" href="index.html">← Back to all recommendations</a><div id="product-detail"><div class="empty-state">Loading recommendation…</div></div></main><footer><a class="logo" href="index.html">Dev<span>Select</span></a><p>Smart Picks for Developers.</p><div><a href="about.html">About</a><a href="disclosure.html">Affiliate Disclosure</a></div><small>© <span data-year></span> DevSelect.</small></footer><script type="module" src="js/product.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Product Details | DevSelect</title>
+
+  <meta
+    name="description"
+    content="Explore developer product recommendations from DevSelect."
+  >
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container navbar">
+    <a href="index.html" class="logo">
+      Dev<span>Select</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html">Discover</a>
+      <a href="about.html">About</a>
+      <a href="disclosure.html">Disclosure</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container product-detail-container">
+
+  <a href="index.html" class="back-link">
+    ← Back to Discover
+  </a>
+
+  <div id="product-loading" class="loading-message">
+    Loading product...
+  </div>
+
+  <div id="product-error" class="error-message" hidden>
+    Product could not be found.
+  </div>
+
+  <article id="product-detail" hidden>
+
+    <section class="product-detail-hero">
+
+      <div class="detail-image">
+        <img id="detail-image" src="" alt="">
+      </div>
+
+      <div class="detail-intro">
+
+        <span id="detail-category" class="product-category"></span>
+
+        <h1 id="detail-name"></h1>
+
+        <p id="detail-short-description"></p>
+
+        <p id="detail-brand" class="detail-brand"></p>
+
+        <a
+          id="affiliate-button"
+          class="btn btn-primary"
+          href="#"
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+        >
+          Visit Product
+        </a>
+
+        <p class="affiliate-note">
+          This link may be an affiliate link. We may earn
+          a commission at no additional cost to you.
+        </p>
+
+      </div>
+
+    </section>
+
+    <section class="detail-section" id="overview-section">
+      <h2>Overview</h2>
+      <div id="detail-overview" class="detail-prose"></div>
+    </section>
+
+    <section class="detail-section" id="why-section">
+      <h2>Why Consider This Product?</h2>
+      <div id="detail-why" class="detail-prose"></div>
+    </section>
+
+    <section class="detail-section" id="features-section">
+      <h2>Key Features</h2>
+      <ul id="detail-features" class="detail-list"></ul>
+    </section>
+
+    <section class="detail-columns">
+
+      <div class="detail-section" id="pros-section">
+        <h2>Pros</h2>
+        <ul id="detail-pros" class="detail-list"></ul>
+      </div>
+
+      <div class="detail-section" id="cons-section">
+        <h2>Things to Consider</h2>
+        <ul id="detail-cons" class="detail-list"></ul>
+      </div>
+
+    </section>
+
+    <section class="detail-section" id="who-section">
+      <h2>Who Should Use It?</h2>
+      <div id="detail-who" class="detail-prose"></div>
+    </section>
+
+    <section class="detail-section" id="use-section">
+      <h2>Use Cases</h2>
+      <ul id="detail-use" class="detail-list"></ul>
+    </section>
+
+    <section class="detail-section" id="compatibility-section">
+      <h2>Compatibility</h2>
+      <div id="detail-compatibility" class="detail-prose"></div>
+    </section>
+
+    <section class="detail-section final-thoughts" id="final-section">
+      <h2>Final Thoughts</h2>
+      <div id="detail-final" class="detail-prose"></div>
+
+      <a
+        id="final-affiliate-button"
+        class="btn btn-primary"
+        href="#"
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+      >
+        Visit Product
+      </a>
+    </section>
+
+  </article>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-content">
+    <a href="index.html" class="logo">
+      Dev<span>Select</span>
+    </a>
+
+    <p>Smart Picks for Developers.</p>
+
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="disclosure.html">Affiliate Disclosure</a>
+    </div>
+
+    <p class="copyright">
+      © <span data-year></span> DevSelect.
+      All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<script type="module" src="js/product.js"></script>
+
+</body>
+</html>

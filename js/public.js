@@ -1,6 +1,206 @@
-import {supabase,isConfigured} from './supabase.js';import {categories,escapeHTML,setYears} from './helpers.js';
-setYears();const grid=document.querySelector('#product-grid'),search=document.querySelector('#search'),count=document.querySelector('#result-count');let products=[],category='all';
-function card(p){const img=p.image_url?`<img src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.remove()">`:`<span class="placeholder">DS</span>`;return `<article class="product-card"><a class="product-image" href="product.html?slug=${encodeURIComponent(p.slug)}">${img}</a><div class="product-card-body"><span class="tag">${escapeHTML(categories[p.category]||p.category)}</span><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.short_description||'Explore the details and see whether it fits your workflow.')}</p><div class="card-bottom"><span class="muted">${escapeHTML(p.brand||'DevSelect pick')}</span><a href="product.html?slug=${encodeURIComponent(p.slug)}">Explore details ↗</a></div></div></article>`}
-function render(){const q=search.value.toLowerCase().trim();const shown=products.filter(p=>(category==='all'||p.category===category)&&(!q||`${p.name} ${p.brand||''} ${p.short_description||''}`.toLowerCase().includes(q)));count.textContent=`${shown.length} recommendation${shown.length===1?'':'s'}`;grid.innerHTML=shown.length?shown.map(card).join(''):'<div class="empty-state">No products found. Try another search or category.</div>'}
-document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-category]').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.category;render()}));search.addEventListener('input',render);
-if(!isConfigured){count.textContent='Setup required';grid.innerHTML='<div class="empty-state">Connect your Supabase project to load published recommendations. Follow the setup guide in README.md.</div>'}else{const {data,error}=await supabase.from('products').select('*').eq('status','published').order('featured',{ascending:false}).order('created_at',{ascending:false});if(error){grid.innerHTML='<div class="empty-state">Could not load products. Check your Supabase setup and table policies.</div>';count.textContent='Unable to load'}else{products=data||[];render()}}
+
+import { supabase, isConfigured } from "./supabase.js";
+import {
+  categories,
+  escapeHTML,
+  setYears
+} from "./helpers.js";
+
+const productGrid = document.querySelector("#product-grid");
+const searchInput = document.querySelector("#search");
+const categoryCards = document.querySelectorAll(".category-card");
+const resultCount = document.querySelector("#result-count");
+
+let products = [];
+let activeCategory = "all";
+let searchTerm = "";
+
+setYears();
+
+// Render products
+function renderProducts() {
+  if (!productGrid) return;
+
+  const filtered = products.filter(product => {
+    const matchesCategory =
+      activeCategory === "all" ||
+      product.category === activeCategory;
+
+    const searchText = [
+      product.name,
+      product.brand,
+      product.short_description,
+      categories[product.category]
+    ].join(" ").toLowerCase();
+
+    return matchesCategory && searchText.includes(searchTerm);
+  });
+
+  productGrid.innerHTML = "";
+
+  if (resultCount) {
+    resultCount.textContent =
+      `${filtered.length} products found`;
+  }
+
+  if (filtered.length === 0) {
+    productGrid.innerHTML = `
+      <p class="empty-state">
+        No products found. Try another search.
+      </p>
+    `;
+    return;
+  }
+
+  filtered.forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    // Product image
+    const imageContainer = document.createElement("div");
+    imageContainer.className = "product-card-image";
+
+    if (product.image_url) {
+      const image = document.createElement("img");
+      image.src = product.image_url;
+      image.alt = product.name || "Product image";
+      image.loading = "lazy";
+
+      imageContainer.appendChild(image);
+    } else {
+      imageContainer.innerHTML =
+        '<div class="image-placeholder">DevSelect</div>';
+    }
+
+    // Product content
+    const content = document.createElement("div");
+    content.className = "product-card-content";
+
+    const category = document.createElement("span");
+    category.className = "product-category";
+    category.textContent =
+      categories[product.category] || "Product";
+
+    const title = document.createElement("h3");
+    title.textContent = product.name || "Untitled Product";
+
+    const description = document.createElement("p");
+    description.textContent =
+      product.short_description || "";
+
+    // Product details link
+    const link = document.createElement("a");
+    link.className = "btn btn-outline";
+    link.textContent = "Explore Details";
+
+    const slug = String(product.slug || "").trim();
+
+    if (slug) {
+      const productUrl = new URL(
+        "product.html",
+        window.location.href
+      );
+
+      productUrl.searchParams.set("slug", slug);
+
+      link.href = productUrl.href;
+
+      console.log("PRODUCT NAME:", product.name);
+      console.log("PRODUCT SLUG:", slug);
+      console.log("PRODUCT LINK:", link.href);
+
+    } else {
+      link.href = "#";
+      link.addEventListener("click", event => {
+        event.preventDefault();
+      });
+
+      console.error(
+        "PRODUCT SLUG IS MISSING:",
+        product
+      );
+    }
+
+    content.append(
+      category,
+      title,
+      description,
+      link
+    );
+
+    card.append(
+      imageContainer,
+      content
+    );
+
+    productGrid.appendChild(card);
+  });
+}
+
+// Load published products
+async function loadProducts() {
+  if (!productGrid) return;
+
+  if (!isConfigured || !supabase) {
+    productGrid.textContent =
+      "Supabase is not configured. Check js/supabase.js.";
+    return;
+  }
+
+  productGrid.textContent =
+    "Loading recommendations...";
+
+  try {
+    const { data, error } = await supabase
+      .from("products")
+      .select("*")
+      .eq("status", "published")
+      .order("featured", { ascending: false })
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      throw error;
+    }
+
+    products = data || [];
+
+    console.log("LOADED PRODUCTS:", products);
+
+    renderProducts();
+
+  } catch (error) {
+    console.error("PRODUCT LOADING ERROR:", error);
+
+    productGrid.innerHTML = `
+      <p class="error-state">
+        Unable to load products. Please try again later.
+      </p>
+    `;
+  }
+}
+
+// Search
+if (searchInput) {
+  searchInput.addEventListener("input", event => {
+    searchTerm = event.target.value.trim().toLowerCase();
+    renderProducts();
+  });
+}
+
+// Category filtering
+categoryCards.forEach(card => {
+  card.addEventListener("click", () => {
+    activeCategory = card.dataset.category || "all";
+
+    categoryCards.forEach(item => {
+      item.classList.remove("active");
+    });
+
+    card.classList.add("active");
+
+    renderProducts();
+  });
+});
+
+// Initialize
+loadProducts();
