@@ -1,0 +1,33 @@
+
+/* =========================================
+   DEVSELECT — CSS VARIABLES
+========================================= */
+
+:root {
+  /* Background */
+  --bg: #F2FCFB;
+  --surface: #FFFFFF;
+  --surface-light: #EAF3F2;
+  --surface-hover: #E5F2F0;
+
+  /* Brand Colors */
+  --navy: #102A43;
+  --navy-dark: #081629;
+  --orange: #E87900;
+  --orange-light: #F99B32;
+
+  /* Text */
+  --text: #172B3A;
+  --muted: #647887;
+
+  /* Border */
+  --border: #DCE9E7;
+
+  /* Status */
+  --success: #16865B;
+  --danger: #DC4545;
+
+  /* Layout */
+  --radius: 16px;
+  --container: 1200px;
+}

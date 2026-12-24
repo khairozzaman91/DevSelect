@@ -53,19 +53,28 @@ let currentImageUrl = null;
 let productsCache = [];
 let isSaving = false;
 
+// --------------------------------------------------
+// Messages
+// --------------------------------------------------
+
 function message(element, text, success = false) {
   if (!element) return;
 
   element.textContent = text;
-  element.style.color = success ? "#35C98B" : "#FF6969";
+  element.style.color = success ? "#16865B" : "#DC4545";
   element.hidden = false;
 }
 
 function clearMessage(element) {
   if (!element) return;
+
   element.textContent = "";
   element.hidden = true;
 }
+
+// --------------------------------------------------
+// Image Preview
+// --------------------------------------------------
 
 function setPreview(url) {
   const preview = get("image-preview");
@@ -81,20 +90,33 @@ function setPreview(url) {
   }
 }
 
+// --------------------------------------------------
+// Reset Product Form
+// --------------------------------------------------
+
 function reset() {
+  if (!productForm) return;
+
   productForm.reset();
 
-  get("product-id").value = "";
+  if (get("product-id")) {
+    get("product-id").value = "";
+  }
 
   currentImagePath = null;
   currentImageUrl = null;
 
   const fileInput = get("product-image");
-  if (fileInput) fileInput.value = "";
+
+  if (fileInput) {
+    fileInput.value = "";
+  }
 
   setPreview(null);
 
-  get("form-title").textContent = "Add a product";
+  if (get("form-title")) {
+    get("form-title").textContent = "Add a product";
+  }
 
   if (get("cta-text")) {
     get("cta-text").value = "Check Latest Price";
@@ -102,6 +124,10 @@ function reset() {
 
   clearMessage(productMsg);
 }
+
+// --------------------------------------------------
+// Product Payload
+// --------------------------------------------------
 
 function payload() {
   const product = {};
@@ -111,8 +137,9 @@ function payload() {
     product[key] = val(id);
   }
 
-  product.featured = get("featured").checked;
-  product.status = get("published").checked
+  product.featured = !!get("featured")?.checked;
+
+  product.status = get("published")?.checked
     ? "published"
     : "draft";
 
@@ -124,31 +151,54 @@ function payload() {
   return product;
 }
 
+// --------------------------------------------------
+// Fill Existing Product
+// --------------------------------------------------
+
 function fill(product) {
   for (const id of fields) {
     const key = dbFields[id] || id.replaceAll("-", "_");
 
     const input = get(id);
-    if (input) input.value = product[key] ?? "";
+
+    if (input) {
+      input.value = product[key] ?? "";
+    }
   }
 
-  get("product-id").value = product.id;
+  if (get("product-id")) {
+    get("product-id").value = product.id;
+  }
 
-  get("featured").checked = !!product.featured;
-  get("published").checked = product.status === "published";
+  if (get("featured")) {
+    get("featured").checked = !!product.featured;
+  }
+
+  if (get("published")) {
+    get("published").checked = product.status === "published";
+  }
 
   currentImagePath = product.image_path || null;
   currentImageUrl = product.image_url || null;
 
   const fileInput = get("product-image");
-  if (fileInput) fileInput.value = "";
+
+  if (fileInput) {
+    fileInput.value = "";
+  }
 
   setPreview(currentImageUrl);
 
-  get("form-title").textContent = "Edit product";
+  if (get("form-title")) {
+    get("form-title").textContent = "Edit product";
+  }
 
   clearMessage(productMsg);
 }
+
+// --------------------------------------------------
+// Admin Verification
+// --------------------------------------------------
 
 async function checkAdmin() {
   const { data, error } = await supabase.rpc(
@@ -163,6 +213,10 @@ async function checkAdmin() {
   return data === true;
 }
 
+// --------------------------------------------------
+// Upload Product Image
+// --------------------------------------------------
+
 async function uploadImage(file) {
   if (!file) return null;
 
@@ -173,18 +227,24 @@ async function uploadImage(file) {
   ];
 
   if (!allowedTypes.includes(file.type)) {
-    throw new Error("Only JPG, PNG and WebP images are allowed.");
+    throw new Error(
+      "Only JPG, PNG and WebP images are allowed."
+    );
   }
 
   if (file.size > 5 * 1024 * 1024) {
-    throw new Error("Image size must be less than 5 MB.");
+    throw new Error(
+      "Image size must be less than 5 MB."
+    );
   }
 
   const { data: userData, error: userError } =
     await supabase.auth.getUser();
 
   if (userError || !userData.user) {
-    throw new Error("Please login again before uploading.");
+    throw new Error(
+      "Please login again before uploading."
+    );
   }
 
   const safeName = file.name
@@ -214,6 +274,10 @@ async function uploadImage(file) {
   };
 }
 
+// --------------------------------------------------
+// Remove Product Image
+// --------------------------------------------------
+
 async function removeStorageImage(path) {
   if (!path) return;
 
@@ -226,10 +290,14 @@ async function removeStorageImage(path) {
   }
 }
 
+// --------------------------------------------------
+// Save Product (Legacy Dashboard Form)
+// --------------------------------------------------
+
 async function saveProduct(event) {
   event.preventDefault();
 
-  if (isSaving) return;
+  if (isSaving || !productForm) return;
 
   isSaving = true;
 
@@ -237,7 +305,9 @@ async function saveProduct(event) {
     '[type="submit"]'
   );
 
-  if (saveButton) saveButton.disabled = true;
+  if (saveButton) {
+    saveButton.disabled = true;
+  }
 
   let uploadedImagePath = null;
 
@@ -258,6 +328,7 @@ async function saveProduct(event) {
       currentImageUrl = uploaded.url;
 
       uploadedImagePath = uploaded.path;
+
       setPreview(uploaded.url);
     }
 
@@ -284,7 +355,9 @@ async function saveProduct(event) {
         .insert(product);
     }
 
-    if (result.error) throw result.error;
+    if (result.error) {
+      throw result.error;
+    }
 
     // Remove previous image only after database save succeeds.
     if (
@@ -302,12 +375,12 @@ async function saveProduct(event) {
     );
 
     reset();
+
     await refresh();
 
   } catch (error) {
     console.error(error);
 
-    // Clean up an uploaded file if saving the product failed.
     if (uploadedImagePath) {
       await removeStorageImage(uploadedImagePath);
     }
@@ -320,50 +393,73 @@ async function saveProduct(event) {
   } finally {
     isSaving = false;
 
-    if (saveButton) saveButton.disabled = false;
+    if (saveButton) {
+      saveButton.disabled = false;
+    }
   }
 }
 
-async function refresh() {
-  const [
-    { data: products, error: productsError },
-    { data: clicks, error: clicksError }
-  ] = await Promise.all([
-    supabase
-      .from("products")
-      .select("*")
-      .order("created_at", { ascending: false }),
+// --------------------------------------------------
+// Dashboard Statistics
+// --------------------------------------------------
 
-    supabase
-      .from("click_events")
-      .select("product_id")
-  ]);
-
-  if (productsError) throw productsError;
-  if (clicksError) throw clicksError;
-
-  productsCache = products || [];
-
-  const clickRows = clicks || [];
+function renderStatistics(clickRows) {
+  const total = productsCache.length;
 
   const published = productsCache.filter(
     product => product.status === "published"
+  ).length;
+
+  const drafts = productsCache.filter(
+    product => product.status === "draft"
   ).length;
 
   const featured = productsCache.filter(
     product => product.featured
   ).length;
 
-  get("stat-published").textContent = published;
-  get("stat-clicks").textContent = clickRows.length;
-  get("stat-featured").textContent = featured;
+  const stats = {
+    "stat-total": total,
+    "stat-published": published,
+    "stat-drafts": drafts,
+    "stat-clicks": clickRows.length,
+    "stat-featured": featured
+  };
 
+  Object.entries(stats).forEach(([id, value]) => {
+    const element = get(id);
+
+    if (element) {
+      element.textContent = value;
+    }
+  });
+}
+
+// --------------------------------------------------
+// Product Click Counts
+// --------------------------------------------------
+
+function getClickCounts(clickRows) {
   const counts = {};
 
   clickRows.forEach(click => {
+    if (!click.product_id) return;
+
     counts[click.product_id] =
       (counts[click.product_id] || 0) + 1;
   });
+
+  return counts;
+}
+
+// --------------------------------------------------
+// Top Products
+// --------------------------------------------------
+
+function renderTopProducts(counts) {
+  const container = get("top-products");
+
+  if (!container) return;
 
   const topProducts = [...productsCache]
     .sort(
@@ -372,65 +468,180 @@ async function refresh() {
     )
     .slice(0, 10);
 
-  get("top-products").innerHTML = topProducts.length
+  container.innerHTML = topProducts.length
     ? topProducts.map((product, index) => `
         <div class="top-item">
           <span>
-            ${index + 1}. ${escapeHTML(product.name)}
+            ${index + 1}. ${escapeHTML(product.name || "")}
           </span>
+
           <b>${counts[product.id] || 0} clicks</b>
         </div>
       `).join("")
     : "No products yet.";
+}
 
+// --------------------------------------------------
+// Recently Published Products
+// --------------------------------------------------
+
+function renderRecentlyPublished() {
+  const container = get("recently-published");
+
+  if (!container) return;
+
+  const recentProducts = productsCache
+    .filter(product => product.status === "published")
+    .sort((a, b) => {
+      return new Date(b.created_at || 0) -
+        new Date(a.created_at || 0);
+    })
+    .slice(0, 4);
+
+  if (!recentProducts.length) {
+    container.innerHTML = `
+      <p class="admin-empty-state">
+        No published products yet.
+        Add your first product to get started.
+      </p>
+    `;
+
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="admin-recent-grid">
+
+      ${recentProducts.map(product => `
+        <article class="admin-recent-card">
+
+          ${
+            product.image_url
+              ? `
+                <img
+                  src="${escapeHTML(product.image_url)}"
+                  alt="${escapeHTML(product.name || "Product image")}"
+                  loading="lazy"
+                >
+              `
+              : `
+                <div class="admin-recent-placeholder">
+                  No image
+                </div>
+              `
+          }
+
+          <div class="admin-recent-info">
+
+            <span class="admin-recent-category">
+              ${escapeHTML(product.category || "Uncategorized")}
+            </span>
+
+            <h3>
+              ${escapeHTML(product.name || "")}
+            </h3>
+
+            <span class="admin-product-status published">
+              Published
+            </span>
+
+          </div>
+
+        </article>
+      `).join("")}
+
+    </div>
+  `;
+}
+
+// --------------------------------------------------
+// Category Product Counts
+// --------------------------------------------------
+
+function renderCategoryCounts() {
+  const categories = [
+    "books",
+    "software",
+    "gadgets",
+    "accessories"
+  ];
+
+  categories.forEach(category => {
+    const count = productsCache.filter(
+      product => product.category === category
+    ).length;
+
+    const countElement = document.querySelector(
+      `[data-category-count="${category}"]`
+    );
+
+    if (countElement) {
+      countElement.textContent = count;
+    }
+  });
+}
+
+// --------------------------------------------------
+// All Products
+// --------------------------------------------------
+
+function renderProducts(counts) {
   const productContainer = get("admin-products");
+
+  if (!productContainer) return;
 
   productContainer.innerHTML = productsCache.length
     ? productsCache.map(product => `
         <div class="admin-product-item">
 
           <div>
-            <strong>${escapeHTML(product.name)}</strong>
+            <strong>
+              ${escapeHTML(product.name || "")}
+            </strong>
 
             <small>
-              ${escapeHTML(product.status)}
+              ${escapeHTML(product.status || "draft")}
               · ${counts[product.id] || 0} clicks
             </small>
           </div>
 
           <div class="item-actions">
-            <button type="button" data-edit="${product.id}">
+
+            <button
+              type="button"
+              data-edit="${escapeHTML(String(product.id))}"
+            >
               Edit
             </button>
 
-            <button type="button" data-delete="${product.id}">
+            <button
+              type="button"
+              data-delete="${escapeHTML(String(product.id))}"
+            >
               Delete
             </button>
+
           </div>
 
         </div>
       `).join("")
     : "No products added yet.";
 
+  // Edit product: open the separate Add/Edit page.
   productContainer
     .querySelectorAll("[data-edit]")
     .forEach(button => {
       button.addEventListener("click", () => {
-        const product = productsCache.find(
-          item => item.id === button.dataset.edit
-        );
+        const id = button.dataset.edit;
 
-        if (!product) return;
+        if (!id) return;
 
-        fill(product);
-
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
+        window.location.href =
+          `admin-add-product.html?id=${encodeURIComponent(id)}`;
       });
     });
 
+  // Delete product.
   productContainer
     .querySelectorAll("[data-delete]")
     .forEach(button => {
@@ -438,7 +649,7 @@ async function refresh() {
         const id = button.dataset.delete;
 
         const product = productsCache.find(
-          item => item.id === id
+          item => String(item.id) === String(id)
         );
 
         if (!product) return;
@@ -475,11 +686,54 @@ async function refresh() {
 
         } catch (error) {
           console.error(error);
-          message(productMsg, error.message);
+
+          message(
+            productMsg,
+            error.message || "Could not delete product."
+          );
         }
       });
     });
 }
+
+// --------------------------------------------------
+// Refresh Dashboard
+// --------------------------------------------------
+
+async function refresh() {
+  const [
+    { data: products, error: productsError },
+    { data: clicks, error: clicksError }
+  ] = await Promise.all([
+    supabase
+      .from("products")
+      .select("*")
+      .order("created_at", { ascending: false }),
+
+    supabase
+      .from("click_events")
+      .select("product_id")
+  ]);
+
+  if (productsError) throw productsError;
+  if (clicksError) throw clicksError;
+
+  productsCache = products || [];
+
+  const clickRows = clicks || [];
+
+  const counts = getClickCounts(clickRows);
+
+  renderStatistics(clickRows);
+  renderTopProducts(counts);
+  renderRecentlyPublished();
+  renderCategoryCounts();
+  renderProducts(counts);
+}
+
+// --------------------------------------------------
+// Load Dashboard
+// --------------------------------------------------
 
 async function load() {
   if (!isConfigured || !supabase) return;
@@ -516,7 +770,11 @@ async function load() {
     loginPanel.hidden = true;
     dashboard.hidden = false;
 
-    get("admin-email").textContent = user.email || "";
+    const emailElement = get("admin-email");
+
+    if (emailElement) {
+      emailElement.textContent = user.email || "";
+    }
 
     await refresh();
 
@@ -533,58 +791,83 @@ async function load() {
   }
 }
 
+// --------------------------------------------------
+// Event Setup
+// --------------------------------------------------
+
 function setup() {
   if (!isConfigured || !supabase) {
-    loginPanel.innerHTML = `
-      <h2>Supabase Setup Required</h2>
-      <p>Please configure js/supabase.js first.</p>
-    `;
+    if (loginPanel) {
+      loginPanel.innerHTML = `
+        <h2>Supabase Setup Required</h2>
+        <p>Please configure js/supabase.js first.</p>
+      `;
+    }
+
     return;
   }
 
-  loginForm.addEventListener("submit", async event => {
+  // Admin Login
+  loginForm?.addEventListener("submit", async event => {
     event.preventDefault();
 
     message(loginMsg, "Signing in...", true);
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email: val("login-email"),
-      password: val("login-password")
-    });
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: val("login-email"),
+        password: val("login-password")
+      });
 
-    if (error) {
+      if (error) throw error;
+
+      await load();
+
+    } catch (error) {
       message(loginMsg, error.message);
-      return;
     }
-
-    await load();
   });
 
-  get("logout").addEventListener("click", async () => {
-    const { error } = await supabase.auth.signOut();
+  // Admin Logout
+  get("logout")?.addEventListener("click", async () => {
+    try {
+      const { error } = await supabase.auth.signOut();
 
-    if (error) {
+      if (error) throw error;
+
+      loginPanel.hidden = false;
+      dashboard.hidden = true;
+
+    } catch (error) {
       message(loginMsg, error.message);
-      return;
     }
-
-    loginPanel.hidden = false;
-    dashboard.hidden = true;
   });
 
-  productForm.addEventListener("submit", saveProduct);
+  // Legacy product form compatibility
+  productForm?.addEventListener("submit", saveProduct);
 
-  get("reset-form").addEventListener("click", reset);
+  get("reset-form")?.addEventListener("click", reset);
 
-  get("refresh").addEventListener("click", async () => {
+  // Refresh Dashboard
+  get("refresh")?.addEventListener("click", async () => {
     try {
       await refresh();
-      message(productMsg, "Dashboard refreshed.", true);
+
+      message(
+        productMsg,
+        "Dashboard refreshed.",
+        true
+      );
+
     } catch (error) {
-      message(productMsg, error.message);
+      message(
+        productMsg,
+        error.message || "Could not refresh dashboard."
+      );
     }
   });
 
+  // Image Preview
   const fileInput = get("product-image");
 
   if (fileInput) {
@@ -594,18 +877,29 @@ function setup() {
       if (!file) return;
 
       if (file.size > 5 * 1024 * 1024) {
-        message(productMsg, "Image must be less than 5 MB.");
+        message(
+          productMsg,
+          "Image must be less than 5 MB."
+        );
+
         fileInput.value = "";
         return;
       }
 
-      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-        message(productMsg, "Only JPG, PNG and WebP images are allowed.");
+      if (
+        !["image/jpeg", "image/png", "image/webp"].includes(file.type)
+      ) {
+        message(
+          productMsg,
+          "Only JPG, PNG and WebP images are allowed."
+        );
+
         fileInput.value = "";
         return;
       }
 
       const previewUrl = URL.createObjectURL(file);
+
       setPreview(previewUrl);
     });
   }

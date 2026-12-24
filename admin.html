@@ -16,9 +16,9 @@
 
   <style>
     .admin-page {
-      width: min(1200px, 92%);
-      margin: 45px auto 80px;
-    }
+        width: min(1700px, calc(100% - 32px));
+        margin: 45px auto 80px;
+        }
 
     .admin-heading {
       display: flex;
@@ -370,7 +370,112 @@
       </div>
 
 
+      <!-- DASHBOARD WELCOME / POST NOW -->
+
+      <section class="admin-dashboard-welcome">
+
+        <div>
+          <span class="admin-dashboard-eyebrow">
+            DEVSELECT ADMIN
+          </span>
+
+          <h2>Manage Your Recommendations</h2>
+
+          <p>
+            Keep your developer product recommendations organized.
+          </p>
+        </div>
+
+        <a href="admin-add-product.html" class="admin-post-now">
+
+          <span class="admin-post-icon">+</span>
+
+          <span>
+            <strong>Post Now</strong>
+            <small>Add a new product</small>
+          </span>
+
+        </a>
+
+      </section>
+
+
+      <!-- CATEGORY MANAGEMENT -->
+
+      <section class="admin-category-section">
+
+        <div class="admin-section-title">
+
+          <div>
+            <h2>Manage Categories</h2>
+            <p>Browse products by category.</p>
+          </div>
+
+          <a href="admin-products.html">
+            View All Products →
+          </a>
+
+        </div>
+
+        <div class="admin-category-grid">
+
+          <a
+            href="admin-products.html?category=books"
+            class="admin-category-card"
+          >
+
+            <span class="admin-category-icon">📚</span>
+
+            <div>
+              <h3>Books</h3>
+              <p>Coding & Programming Books</p>
+            </div>
+
+            <span class="admin-category-arrow">→</span>
+
+          </a>
+
+
+          <a
+            href="admin-products.html?category=software"
+            class="admin-category-card"
+          >
+
+            <span class="admin-category-icon">💻</span>
+
+            <div>
+              <h3>Software</h3>
+              <p>Software & Developer Tools</p>
+            </div>
+
+            <span class="admin-category-arrow">→</span>
+
+          </a>
+
+
+          <a
+            href="admin-products.html?category=gadgets"
+            class="admin-category-card"
+          >
+
+            <span class="admin-category-icon">⌨️</span>
+
+            <div>
+              <h3>Gadgets</h3>
+              <p>Developer Gadgets</p>
+            </div>
+
+            <span class="admin-category-arrow">→</span>
+
+          </a>
+
+        </div>
+
+      </section>
+
+
       <!-- STATISTICS -->
+
       <div class="admin-stats">
 
         <div class="stat-card">
@@ -391,8 +496,45 @@
       </div>
 
 
-      <!-- PRODUCT FORM -->
-      <section class="admin-card" id="product-editor">
+      <!-- RECENTLY PUBLISHED -->
+
+      <section class="admin-recent-section">
+
+        <div class="admin-section-title">
+
+          <div>
+            <h2>Recently Published</h2>
+            <p>Your latest published recommendations.</p>
+          </div>
+
+          <a href="admin-products.html?status=published">
+            View All Published →
+          </a>
+
+        </div>
+
+        <div
+          id="recently-published"
+          class="admin-recent-grid"
+        >
+
+          <p class="admin-recent-message">
+            Loading recently published products...
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- OLD PRODUCT FORM -->
+      <!-- Preserved for now; new Add/Edit page is used instead. -->
+
+      <section
+        class="admin-card"
+        id="product-editor"
+        hidden
+      >
 
         <p class="eyebrow">PRODUCT MANAGEMENT</p>
 
@@ -626,6 +768,7 @@
 
 
       <!-- TOP PRODUCTS -->
+
       <section class="admin-card">
 
         <p class="eyebrow">PERFORMANCE</p>
@@ -640,11 +783,21 @@
 
 
       <!-- ALL PRODUCTS -->
+
       <section class="admin-card">
 
-        <p class="eyebrow">YOUR COLLECTION</p>
+        <div class="admin-section-title">
 
-        <h2>Manage Products</h2>
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2>Manage Products</h2>
+          </div>
+
+          <a href="admin-products.html">
+            View All Products →
+          </a>
+
+        </div>
 
         <div class="admin-field admin-filter">
           <label for="product-filter">Filter products</label>

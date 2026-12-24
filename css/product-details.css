@@ -1,0 +1,159 @@
+
+/* =========================================
+   DEVSELECT — PRODUCT DETAILS & STATIC PAGES
+========================================= */
+
+/* PRODUCT DETAIL PAGE */
+
+.product-detail-container {
+  width: min(var(--container), calc(100% - 64px));
+  margin-inline: auto;
+  padding-block: 35px 85px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: var(--muted);
+}
+
+.back-link:hover {
+  color: var(--orange);
+}
+
+.product-detail-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+/* DETAIL IMAGE */
+
+.detail-image {
+  width: 100%;
+  height: 420px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #EAF3F2;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.detail-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.detail-intro h1 {
+  margin: 14px 0;
+  color: var(--navy);
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+}
+
+.detail-intro > p {
+  margin-bottom: 22px;
+  color: var(--muted);
+}
+
+.detail-brand {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.affiliate-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* DETAIL CONTENT */
+
+.detail-section {
+  margin-bottom: 22px;
+  padding: 28px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.detail-section h2 {
+  margin-bottom: 16px;
+  color: var(--navy);
+  font-size: 23px;
+}
+
+.detail-prose {
+  color: var(--muted);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.detail-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.detail-list li {
+  position: relative;
+  padding-left: 24px;
+  color: var(--muted);
+}
+
+.detail-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--success);
+  font-weight: 800;
+}
+
+.detail-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.final-thoughts .btn,
+.final-thoughts .button {
+  margin-top: 22px;
+}
+
+/* ABOUT / DISCLOSURE PAGES */
+
+.static-page {
+  width: min(850px, calc(100% - 64px));
+  margin-inline: auto;
+  padding-block: 75px;
+}
+
+.static-page h1 {
+  margin: 14px 0 25px;
+  color: var(--navy);
+  font-size: clamp(35px, 5vw, 52px);
+  line-height: 1.2;
+}
+
+.static-page h2 {
+  margin: 35px 0 12px;
+  color: var(--navy);
+  font-size: 24px;
+}
+
+.static-page p {
+  margin-bottom: 18px;
+  color: var(--muted);
+}
+
+.static-page .detail-list {
+  margin-block: 15px;
+}

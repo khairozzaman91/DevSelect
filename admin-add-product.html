@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Add or edit developer product recommendations on DevSelect."
+  >
+
+  <title>Add Product — DevSelect</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">DevSelect</a>
+
+      <nav class="header-actions">
+        <a href="admin-products.html" class="btn btn-secondary">
+          All Products
+        </a>
+
+        <a href="admin.html" class="admin-form-back">
+        ← Back to Dashboard
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-form-page">
+
+    <div class="admin-form-heading">
+      <div>
+        <span class="admin-form-eyebrow">PRODUCT MANAGEMENT</span>
+
+        <h1 id="form-title">Add New Product</h1>
+
+        <p>
+          Create a useful recommendation for developers.
+        </p>
+      </div>
+
+      <a href="admin-products.html" class="admin-form-back">
+        ← Back to Products
+      </a>
+    </div>
+
+    <form id="product-form" class="admin-product-form">
+
+      <input type="hidden" id="product-id">
+
+      <!-- BASIC INFORMATION -->
+
+      <section class="admin-form-section">
+
+        <div class="admin-section-heading">
+          <span class="admin-section-number">01</span>
+
+          <div>
+            <h2>Basic Information</h2>
+            <p>Enter the main details of your recommendation.</p>
+          </div>
+        </div>
+
+        <div class="admin-form-grid">
+
+          <div class="admin-field full-width">
+            <label for="name">Product Name *</label>
+
+            <input
+              type="text"
+              id="name"
+              placeholder="e.g. Clean Code"
+              required
+            >
+          </div>
+
+          <div class="admin-field">
+            <label for="brand">Brand / Author</label>
+
+            <input
+              type="text"
+              id="brand"
+              placeholder="e.g. Robert C. Martin"
+            >
+          </div>
+
+          <div class="admin-field">
+            <label for="category">Category *</label>
+
+            <select id="category" required>
+              <option value="">Select category</option>
+              <option value="books">Books</option>
+              <option value="software">Software</option>
+              <option value="gadgets">Gadgets</option>
+              <option value="accessories">Accessories</option>
+            </select>
+          </div>
+
+          <div class="admin-field">
+            <label for="network">Affiliate Network</label>
+
+            <select id="network">
+              <option value="">Select network</option>
+              <option value="Amazon">Amazon</option>
+              <option value="PartnerStack">PartnerStack</option>
+              <option value="Impact">Impact</option>
+              <option value="ShareASale">ShareASale</option>
+              <option value="Direct">Direct Affiliate</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="admin-field">
+            <label for="affiliate-url">Affiliate URL *</label>
+
+            <input
+              type="url"
+              id="affiliate-url"
+              placeholder="https://example.com/affiliate-link"
+              required
+            >
+          </div>
+
+          <div class="admin-field full-width">
+            <label for="short-description">Short Description *</label>
+
+            <textarea
+              id="short-description"
+              rows="3"
+              placeholder="Write a short introduction..."
+              required
+            ></textarea>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PRODUCT IMAGE -->
+
+      <section class="admin-form-section">
+
+        <div class="admin-section-heading">
+          <span class="admin-section-number">02</span>
+
+          <div>
+            <h2>Product Image</h2>
+            <p>Upload a clear product image.</p>
+          </div>
+        </div>
+
+        <div class="admin-field">
+
+          <label for="product-image">Upload Image</label>
+
+          <input
+            type="file"
+            id="product-image"
+            accept="image/jpeg,image/png,image/webp"
+          >
+
+          <p class="admin-field-hint">
+            JPG, PNG or WebP. Maximum file size: 5 MB.
+          </p>
+
+          <div class="admin-image-preview-wrapper">
+            <img
+              id="image-preview"
+              src=""
+              alt="Product image preview"
+              hidden
+            >
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- PRODUCT DETAILS -->
+
+      <section class="admin-form-section">
+
+        <div class="admin-section-heading">
+          <span class="admin-section-number">03</span>
+
+          <div>
+            <h2>Product Details</h2>
+            <p>Explain the product and its value to developers.</p>
+          </div>
+        </div>
+
+        <div class="admin-form-grid">
+
+          <div class="admin-field full-width">
+            <label for="overview">Overview</label>
+
+            <textarea
+              id="overview"
+              rows="5"
+              placeholder="Explain what this product does..."
+            ></textarea>
+          </div>
+
+          <div class="admin-field full-width">
+            <label for="why-recommend">Why We Recommend It</label>
+
+            <textarea
+              id="why-recommend"
+              rows="5"
+              placeholder="Explain why developers should consider this product..."
+            ></textarea>
+          </div>
+
+          <div class="admin-field">
+            <label for="features">Key Features</label>
+
+            <textarea
+              id="features"
+              rows="4"
+              placeholder="Write one feature per line..."
+            ></textarea>
+          </div>
+
+          <div class="admin-field">
+            <label for="pros">Pros</label>
+
+            <textarea
+              id="pros"
+              rows="4"
+              placeholder="Write one advantage per line..."
+            ></textarea>
+          </div>
+
+          <div class="admin-field">
+            <label for="cons">Cons</label>
+
+            <textarea
+              id="cons"
+              rows="4"
+              placeholder="Write one limitation per line..."
+            ></textarea>
+          </div>
+
+          <div class="admin-field">
+            <label for="who-should-use">Who Should Use It?</label>
+
+            <textarea
+              id="who-should-use"
+              rows="4"
+              placeholder="Describe the ideal audience..."
+            ></textarea>
+          </div>
+
+          <div class="admin-field full-width">
+            <label for="use-cases">Use Cases</label>
+
+            <textarea
+              id="use-cases"
+              rows="4"
+              placeholder="Explain practical use cases..."
+            ></textarea>
+          </div>
+
+          <div class="admin-field">
+            <label for="compatibility">Compatibility</label>
+
+            <textarea
+              id="compatibility"
+              rows="3"
+              placeholder="Platforms, operating systems, etc."
+            ></textarea>
+          </div>
+
+          <div class="admin-field">
+            <label for="final-thoughts">Final Thoughts</label>
+
+            <textarea
+              id="final-thoughts"
+              rows="3"
+              placeholder="Write your final recommendation..."
+            ></textarea>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CALL TO ACTION -->
+
+      <section class="admin-form-section">
+
+        <div class="admin-section-heading">
+          <span class="admin-section-number">04</span>
+
+          <div>
+            <h2>Call to Action</h2>
+            <p>Configure the button shown to website visitors.</p>
+          </div>
+        </div>
+
+        <div class="admin-form-grid">
+
+          <div class="admin-field">
+            <label for="cta-text">Button Text</label>
+
+            <input
+              type="text"
+              id="cta-text"
+              placeholder="e.g. Check It Out"
+            >
+          </div>
+
+          <div class="admin-field">
+            <label for="featured">Featured Product</label>
+
+            <select id="featured">
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SEO -->
+
+      <section class="admin-form-section">
+
+        <div class="admin-section-heading">
+          <span class="admin-section-number">05</span>
+
+          <div>
+            <h2>SEO Settings</h2>
+            <p>Help search engines understand your product page.</p>
+          </div>
+        </div>
+
+        <div class="admin-form-grid">
+
+          <div class="admin-field full-width">
+            <label for="seo-title">SEO Title</label>
+
+            <input
+              type="text"
+              id="seo-title"
+              placeholder="SEO-friendly page title"
+            >
+          </div>
+
+          <div class="admin-field full-width">
+            <label for="meta-description">Meta Description</label>
+
+            <textarea
+              id="meta-description"
+              rows="3"
+              placeholder="Write a short search description..."
+            ></textarea>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PUBLISH SETTINGS -->
+
+      <section class="admin-form-section">
+
+        <div class="admin-section-heading">
+          <span class="admin-section-number">06</span>
+
+          <div>
+            <h2>Publishing</h2>
+            <p>Choose whether to publish or save this product as a draft.</p>
+          </div>
+        </div>
+
+        <div class="admin-publish-option">
+
+          <div>
+            <strong>Publish Product</strong>
+
+            <p>
+              Enable this option to make the product available on the website.
+            </p>
+          </div>
+
+          <label class="admin-toggle">
+            <input type="checkbox" id="published" disabled>
+            <span class="admin-toggle-slider"></span>
+          </label>
+
+        </div>
+
+      </section>
+
+      <!-- FORM MESSAGE -->
+
+      <div
+        id="product-message"
+        class="admin-form-message"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <!-- FORM ACTIONS -->
+
+      <div class="admin-form-actions">
+
+        <button
+          type="button"
+          id="reset-form"
+          class="admin-cancel-button"
+        >
+          Reset
+        </button>
+
+        <button
+          type="button"
+          id="save-product"
+          class="admin-draft-button"
+        >
+          Save Draft
+        </button>
+
+        <button
+          type="submit"
+          class="admin-publish-button"
+        >
+          Publish Product
+        </button>
+
+      </div>
+
+    </form>
+
+  </main>
+
+  <script type="module" src="js/admin-form.js"></script>
+
+</body>
+</html>

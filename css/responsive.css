@@ -1,0 +1,660 @@
+
+/* =========================================
+   DEVSELECT — RESPONSIVE STYLES
+   Public Website + Admin Dashboard
+========================================= */
+
+
+/* =========================================
+   1. LARGE TABLET — 1100px
+========================================= */
+
+@media (max-width: 1100px) {
+
+  /* ADMIN */
+
+  .admin-page {
+    width: calc(100% - 40px);
+  }
+
+}
+
+
+/* =========================================
+   2. TABLET — 900px
+========================================= */
+
+@media (max-width: 900px) {
+
+  /* PUBLIC CATEGORIES */
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* PUBLIC PRODUCTS */
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  /* PRODUCT DETAILS */
+
+  .product-detail-hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .detail-image {
+    height: 350px;
+  }
+
+  /* NEWSLETTER */
+
+  .newsletter-band {
+    align-items: flex-start;
+  }
+
+  /* ADMIN CATEGORY */
+
+  .admin-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =========================================
+   3. ADMIN TABLET — 850px
+========================================= */
+
+@media (max-width: 850px) {
+
+  .admin-product-row,
+  .admin-product-item {
+    flex-wrap: wrap;
+  }
+
+  .admin-product-main {
+    flex-basis: 65%;
+  }
+
+  .admin-product-clicks {
+    margin-left: auto;
+  }
+
+  .admin-product-actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+}
+
+
+/* =========================================
+   4. DASHBOARD TABLET — 800px
+========================================= */
+
+@media (max-width: 800px) {
+
+  .admin-recent-grid {
+    grid-template-columns: minmax(0, 560px);
+  }
+
+}
+
+
+/* =========================================
+   5. FORM TABLET — 700px
+========================================= */
+
+@media (max-width: 700px) {
+
+  .admin-form-page {
+    width: calc(100% - 30px);
+    margin-top: 28px;
+  }
+
+  .admin-form-section {
+    padding: 21px;
+  }
+
+  .admin-form-grid {
+    gap: 18px 14px;
+  }
+
+  .admin-dashboard-welcome {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-post-now {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .admin-product-row,
+  .admin-product-item {
+    flex-wrap: wrap;
+  }
+
+  .admin-product-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .admin-product-clicks {
+    min-width: 55px;
+  }
+
+  .admin-recent-section {
+    padding: 22px;
+  }
+
+}
+
+
+/* =========================================
+   6. MOBILE — 650px
+========================================= */
+
+@media (max-width: 650px) {
+
+  body {
+    font-size: 14px;
+  }
+
+
+  /* HEADER */
+
+  .header-inner {
+    width: calc(100% - 32px);
+    min-height: 68px;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .site-header nav {
+    gap: 13px;
+  }
+
+  .site-header nav a {
+    font-size: 12px;
+  }
+
+
+  /* HERO */
+
+  .hero {
+    min-height: 390px;
+    padding: 55px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 9vw, 46px);
+    letter-spacing: -1.3px;
+  }
+
+  .hero-copy {
+    font-size: 14px;
+  }
+
+  .hero-note {
+    gap: 7px;
+    font-size: 10px;
+  }
+
+
+  /* SECTIONS */
+
+  .section,
+  .discover-section {
+    width: calc(100% - 32px);
+    padding-block: 52px;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+
+
+  /* CATEGORIES */
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    margin-bottom: 35px;
+  }
+
+  .category-card {
+    min-height: 125px;
+    padding: 14px;
+  }
+
+  .category-card b {
+    font-size: 13px;
+  }
+
+  .category-card small {
+    font-size: 11px;
+  }
+
+
+  /* TOOLBAR */
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .toolbar-heading h3 {
+    font-size: 18px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+
+  /* PRODUCTS */
+
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .product-card-image {
+    height: 230px;
+    padding: 14px;
+  }
+
+  .product-card-content {
+    padding: 19px;
+  }
+
+  .product-card h3 {
+    font-size: 18px;
+  }
+
+
+  /* NEWSLETTER */
+
+  .newsletter-band {
+    width: calc(100% - 32px);
+    margin-bottom: 50px;
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .newsletter-band h2 {
+    font-size: 27px;
+  }
+
+
+  /* PRODUCT DETAILS */
+
+  .product-detail-container {
+    width: calc(100% - 32px);
+    padding-top: 25px;
+  }
+
+  .product-detail-hero {
+    gap: 25px;
+  }
+
+  .detail-image {
+    height: 280px;
+    padding: 16px;
+  }
+
+  .detail-intro h1 {
+    font-size: 32px;
+  }
+
+  .detail-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .detail-section {
+    padding: 21px;
+  }
+
+
+  /* STATIC PAGES */
+
+  .static-page {
+    width: calc(100% - 32px);
+    padding-block: 50px;
+  }
+
+  .static-page h1 {
+    font-size: 36px;
+  }
+
+
+  /* ADMIN */
+
+  .admin-page {
+    width: calc(100% - 32px);
+    margin-top: 25px;
+  }
+
+  .admin-card {
+    padding: 18px;
+  }
+
+
+  /* FOOTER */
+
+  .site-footer,
+  footer {
+    padding: 32px 16px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .footer-links {
+    gap: 16px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+}
+
+
+/* =========================================
+   7. ADMIN MOBILE — 550px
+========================================= */
+
+@media (max-width: 550px) {
+
+  /* ADMIN PAGE */
+
+  .admin-page {
+    width: calc(100% - 28px);
+    margin-top: 25px;
+  }
+
+  .admin-form-page {
+    width: calc(100% - 28px);
+    margin-top: 25px;
+  }
+
+
+  /* ADMIN FORM */
+
+  .admin-form-section {
+    padding: 20px;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-grid .full-width {
+    grid-column: auto;
+  }
+
+  .admin-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-form-actions button {
+    width: 100%;
+  }
+
+
+  /* ADMIN CATEGORY */
+
+  .admin-category-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* RECENTLY PUBLISHED */
+
+  .admin-recent-grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .admin-section-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-recent-section {
+    padding: 18px;
+  }
+
+  .admin-recent-image {
+    height: 280px;
+    min-height: 280px;
+    padding: 16px;
+  }
+
+  .admin-recent-content {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .admin-recent-content h3 {
+    font-size: 16px;
+  }
+
+  .admin-recent-meta {
+    padding-top: 12px;
+  }
+
+
+  /* ADMIN PRODUCT LIST */
+
+  .admin-product-main {
+    align-items: flex-start;
+  }
+
+  .admin-product-image {
+    width: 70px;
+    height: 70px;
+  }
+
+  .admin-product-actions {
+    justify-content: flex-start;
+  }
+
+  .admin-publish-option {
+    align-items: flex-start;
+  }
+
+}
+
+
+/* =========================================
+   8. SMALL ADMIN MOBILE — 520px
+========================================= */
+
+@media (max-width: 520px) {
+
+  .admin-product-row,
+  .admin-product-item {
+    padding: 13px;
+    gap: 13px;
+  }
+
+  .admin-product-main {
+    flex-basis: 100%;
+    gap: 12px;
+  }
+
+  .admin-product-image {
+    width: 70px;
+    height: 70px;
+  }
+
+  .admin-product-info h3 {
+    font-size: 14px;
+  }
+
+  .admin-product-clicks {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 7px;
+    margin-left: 0;
+  }
+
+  .admin-product-clicks strong {
+    font-size: 15px;
+  }
+
+  .admin-product-actions {
+    justify-content: stretch;
+  }
+
+  .admin-product-actions button {
+    flex: 1;
+    padding: 10px;
+  }
+
+
+  /* ADMIN FORM */
+
+  .admin-form-heading {
+    align-items: flex-start;
+  }
+
+  .admin-form-back {
+    width: 100%;
+    text-align: center;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-grid .full-width {
+    grid-column: auto;
+  }
+
+  .admin-form-section {
+    padding: 17px;
+  }
+
+  .admin-section-heading {
+    gap: 11px;
+  }
+
+  .admin-section-heading h2 {
+    font-size: 16px;
+  }
+
+  .admin-section-heading p {
+    font-size: 11px;
+  }
+
+  .admin-form-actions {
+    flex-direction: column-reverse;
+    padding: 15px;
+  }
+
+  .admin-form-actions button {
+    width: 100%;
+  }
+
+  .admin-publish-option {
+    padding: 14px;
+  }
+
+
+  /* DASHBOARD */
+
+  .admin-dashboard-welcome {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .admin-post-now {
+    width: 100%;
+  }
+
+  .admin-category-grid,
+  .admin-recent-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-section-title {
+    align-items: flex-start;
+  }
+
+  .admin-section-title > a {
+    white-space: nowrap;
+  }
+
+}
+
+
+/* =========================================
+   9. SMALL MOBILE — 380px
+========================================= */
+
+@media (max-width: 380px) {
+
+  /* HEADER */
+
+  .header-inner {
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+
+  .site-header nav {
+    width: 100%;
+    justify-content: space-between;
+    padding-bottom: 5px;
+  }
+
+
+  /* HERO */
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+
+  /* CATEGORY */
+
+  .category-card {
+    padding: 12px;
+  }
+
+  .category-card b {
+    font-size: 12px;
+  }
+
+  .category-card small {
+    font-size: 10px;
+  }
+
+}

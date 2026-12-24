@@ -1,0 +1,252 @@
+
+/* =========================================
+   DEVSELECT — BASE STYLES
+========================================= */
+
+/* RESET */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: min(var(--container), calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* HEADER */
+
+.site-header {
+  width: 100%;
+  min-height: 76px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy-dark);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.header-inner {
+  width: min(var(--container), calc(100% - 64px));
+  min-height: 76px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.logo {
+  color: #FFFFFF;
+  font-size: 26px;
+  font-weight: 850;
+  letter-spacing: -.8px;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--orange-light);
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.site-header nav a {
+  color: #CBD5E1;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color .2s ease;
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {
+  color: var(--orange-light);
+}
+
+/* BUTTONS */
+
+.button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 11px 21px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 750;
+  transition: all .2s ease;
+  cursor: pointer;
+}
+
+.button-primary,
+.btn-primary,
+.button-light {
+  background: var(--orange);
+  color: #FFFFFF;
+}
+
+.button-primary:hover,
+.btn-primary:hover,
+.button-light:hover {
+  background: var(--orange-light);
+  transform: translateY(-2px);
+}
+
+.button-secondary,
+.button-dark,
+.btn-outline {
+  background: #FFFFFF;
+  color: var(--navy);
+  border-color: var(--border);
+}
+
+.button-secondary:hover,
+.button-dark:hover,
+.btn-outline:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* FOOTER */
+
+.site-footer,
+footer {
+  width: 100%;
+  padding: 42px 32px;
+  background: var(--navy-dark);
+  color: #FFFFFF;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.footer-inner {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding-bottom: 28px;
+}
+
+.footer-brand p {
+  margin-top: 5px;
+  color: #AFC0CF;
+  font-size: 13px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-links a {
+  color: #CBD5E1;
+  font-size: 13px;
+}
+
+.footer-links a:hover {
+  color: var(--orange-light);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.footer-bottom small {
+  color: #AFC0CF;
+  font-size: 11px;
+}
+
+/* Compatibility with previous footer HTML */
+
+footer > p,
+footer > small {
+  color: #AFC0CF;
+}
+
+footer > div {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-block: 12px;
+}
+
+footer > div a,
+footer > p {
+  font-size: 13px;
+}
+
+footer a:hover {
+  color: var(--orange-light);
+}
+
+.copyright {
+  display: block;
+  color: #AFC0CF;
+}
