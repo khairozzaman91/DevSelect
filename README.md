@@ -1,63 +1,423 @@
 # DevSelect — Smart Picks for Developers
 
-A lightweight affiliate recommendation website for developer software/tools, coding books, developer gadgets and setup accessories. Frontend: HTML/CSS/JavaScript. Data/auth: Supabase. Hosting: Cloudflare Pages.
+**Discover the right tools, books, gadgets, and accessories for your developer journey.**
 
-## Included
-- Public home page with category filters and search
-- Product detail/recommendation pages
-- About and affiliate disclosure pages
-- Admin sign-in, product create/edit/delete, draft/publish and featured toggle
-- Product-wise click counts and top 10 products by tracked clicks
-- No public visitor accounts and no product-price field
+DevSelect is an affiliate recommendation website designed to help developers discover useful software, programming books, developer gadgets, and workspace accessories.
 
-## 1. Create Supabase project
-1. Create a Supabase project.
-2. Open **SQL Editor** and run all of `supabase-schema.sql`.
-3. In **Authentication → Providers → Email**, keep email/password sign-in enabled. Disable public sign-ups (the exact control may appear under Auth settings / sign-up settings).
-4. In **Authentication → Users**, manually create your admin user with your email and a strong password. Confirm the user if the dashboard asks.
-5. Copy the admin user's UUID. In SQL Editor run:
+The platform provides carefully organized product recommendations with practical descriptions, features, benefits, pros and cons, and direct affiliate links.
 
-```sql
-insert into public.admin_users (user_id)
-values ('PASTE-ADMIN-AUTH-USER-UUID-HERE');
+Our goal is to help developers make informed purchasing decisions without unnecessary noise.
+
+---
+
+## 1. Project Overview
+
+DevSelect is a content-focused affiliate marketing platform targeting developers and technology enthusiasts worldwide, particularly audiences in the USA, UK, Canada, and Australia.
+
+The platform has two main parts:
+
+- **Public Website:** Visitors can browse recommendations and explore product details without creating an account.
+- **Admin Dashboard:** Authorized administrators can manage products, upload images, publish recommendations, and monitor product clicks.
+
+Visitors do not need to register or log in.
+
+Only authorized administrators can access the management dashboard.
+
+## 2. Main Features
+
+### Public Website
+
+- Modern and responsive user interface.
+- Browse all published recommendations.
+- Filter products by category.
+- Search products by name.
+- Dedicated product details pages.
+- Product images and descriptions.
+- Features, benefits, pros, and cons.
+- Recommended use cases and compatibility information.
+- Direct affiliate links.
+- Affiliate disclosure page.
+- About page.
+- No public user registration or login.
+- No product prices displayed.
+
+### Product Categories
+
+| Category | Description |
+|---|---|
+| Software & Developer Tools | Software, applications, and developer services |
+| Coding & Programming Books | Programming and technical books |
+| Developer Gadgets | Useful gadgets for developers |
+| Developer Setup Accessories | Workspace and desk accessories |
+
+### Admin Dashboard
+
+- Secure administrator login using Supabase Authentication.
+- Admin allowlist authorization.
+- Dashboard statistics.
+- Add new products.
+- Edit existing products.
+- Delete products.
+- Upload product images from a local computer.
+- Manage product categories.
+- Add affiliate URLs.
+- Write product descriptions and recommendations.
+- Set products as Featured.
+- Save products as Draft.
+- Publish and unpublish products.
+- View product click statistics.
+- Monitor popular products.
+
+### Affiliate Link Management
+
+Each product can have its own affiliate URL.
+
+Supported affiliate networks can include:
+
+- Amazon Associates
+- PartnerStack
+- Other affiliate networks
+
+The administrator provides the affiliate URL when adding or editing a product.
+
+When visitors click the product's affiliate button, they are redirected to the configured affiliate destination.
+
+### Click Tracking
+
+DevSelect records product click events.
+
+The admin dashboard can use this information to identify:
+
+- Total product clicks.
+- Popular products.
+- Products receiving more visitor interest.
+- Products that may need better descriptions or presentation.
+
+Click tracking measures link clicks, not confirmed purchases or affiliate commissions.
+
+---
+
+## 3. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Responsive styling and design |
+| JavaScript (ES Modules) | Frontend functionality |
+| Supabase | Backend services |
+| Supabase Auth | Admin authentication |
+| PostgreSQL | Database |
+| Supabase Storage | Product image storage |
+| Row Level Security (RLS) | Database access control |
+| Cloudflare Workers | Website hosting and deployment |
+| Git & GitHub | Version control and source code management |
+
+## 4. System Architecture
+
+DevSelect uses a lightweight serverless architecture.
+
+```text
+                  Visitors
+                     |
+                     v
+              Public Website
+                     |
+                     v
+              JavaScript Modules
+                     |
+                     v
+                Supabase
+              /     |      \
+             /      |       \
+        Database   Storage   Auth
+             |       |        |
+             v       v        v
+         Products  Images   Admin
+             |
+             v
+        Click Events
 ```
 
-Only UUIDs in `admin_users` can manage products. Do not share your password.
+### Public Website Flow
 
-## 2. Connect the website
-1. Open `js/supabase.js`.
-2. Replace `YOUR_SUPABASE_PROJECT_URL` with the Project URL from Supabase **Project Settings → API**.
-3. Replace `YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY` with the anon/publishable key from the same page.
-4. Never put the `service_role` or secret key in frontend code.
+1. Visitor opens the website.
+2. JavaScript fetches published products from Supabase.
+3. Products are displayed by category.
+4. Visitor opens a product details page.
+5. Visitor clicks the affiliate button.
+6. The click event is recorded.
+7. Visitor is redirected to the affiliate destination.
 
-## 3. Run locally
-Because JavaScript modules are used, serve the folder with a local web server (do not open index.html directly). For example, with Python installed:
+### Admin Flow
+
+1. Administrator opens the admin dashboard.
+2. Administrator logs in using Supabase Authentication.
+3. The system checks administrator authorization.
+4. Authorized administrators can manage products.
+5. Product information is stored in PostgreSQL.
+6. Product images are stored in Supabase Storage.
+7. Published products automatically become available on the public website.
+
+---
+
+## 5. Project Structure
+
+```text
+DevSelect/
+│
+├── index.html
+├── product.html
+├── about.html
+├── disclosure.html
+├── admin.html
+│
+├── styles.css
+│
+├── js/
+│   ├── supabase.js
+│   ├── helpers.js
+│   ├── public.js
+│   ├── product.js
+│   └── admin.js
+│
+├── supabase-schema.sql
+│
+├── .gitignore
+│
+└── README.md
+```
+
+### File Responsibilities
+
+| File | Responsibility |
+|---|---|
+| index.html | Public homepage |
+| product.html | Product details page |
+| about.html | About DevSelect |
+| disclosure.html | Affiliate disclosure |
+| admin.html | Admin dashboard |
+| styles.css | Website styling |
+| supabase.js | Supabase client configuration |
+| helpers.js | Shared utility functions |
+| public.js | Public product listing and filtering |
+| product.js | Product details and affiliate click handling |
+| admin.js | Admin authentication and product management |
+| supabase-schema.sql | Database schema and security policies |
+
+---
+
+## 6. Database Design
+
+DevSelect uses PostgreSQL through Supabase.
+
+### Main Tables
+
+**admin_users**
+
+Stores authorized administrator user IDs.
+
+**products**
+
+Stores product information, including:
+
+- Product name
+- Slug
+- Category
+- Brand
+- Image URL
+- Short description
+- Product overview
+- Why we recommend it
+- Features
+- Pros and cons
+- Target users
+- Use cases
+- Compatibility
+- Final thoughts
+- Affiliate network
+- Affiliate URL
+- CTA text
+- SEO title
+- Meta description
+- Featured status
+- Publication status
+- Created and updated timestamps
+
+**click_events**
+
+Stores product affiliate click events for analytics.
+
+### Product Publication Status
+
+Products can have two main statuses:
+
+- **Draft:** Not visible on the public website.
+- **Published:** Automatically available on the public website.
+
+---
+
+## 7. Security
+
+Security is an important part of DevSelect.
+
+Implemented security design includes:
+
+- Supabase Authentication for administrators.
+- Admin allowlist authorization.
+- PostgreSQL Row Level Security (RLS).
+- Public read access restricted to published products.
+- Admin-only product management.
+- Admin-only access to click analytics.
+- Restricted image uploads.
+- Public read access to product images.
+
+**Important:** The Supabase publishable key can be used in frontend code. Never expose the Supabase service_role or secret key in browser JavaScript or public GitHub repositories.
+
+---
+
+## 8. Local Development Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+- A Supabase project
+- VS Code
+
+### Step 1: Clone Repository
 
 ```bash
-python -m http.server 8000
+git clone https://github.com/khairozzaman91/DevSelect.git
+
+cd DevSelect
 ```
 
-Then open `http://localhost:8000`. The admin page is `/admin.html`.
+### Step 2: Configure Supabase
 
-## 4. Add your first product
-1. Sign in at `/admin.html` with the admin account.
-2. Fill the product name, category, short description and affiliate URL.
-3. Add a clear overview, benefits, features, pros/cons, target audience and compatibility details.
-4. Set a unique slug (or leave it blank to auto-generate from the name).
-5. Keep **Published** unchecked to save a draft, or check it to publish.
-6. Use a full HTTPS image URL. Use images you own or have permission to use.
+Open:
 
-## 5. Deploy to Cloudflare Pages
-1. Push this folder to a GitHub repository.
-2. In Cloudflare Dashboard, open **Workers & Pages → Create → Pages → Connect to Git**.
-3. Select your repository. Framework preset: **None**. Build command: leave blank. Build output directory: `/` (or the repository root, depending on the Cloudflare form).
-4. Deploy. Add your custom domain in Pages → Custom domains if you have one.
+```text
+js/supabase.js
+```
 
-## Important notes
-- Click tracking records outbound CTA clicks; it does **not** prove a sale or commission. Check Amazon/PartnerStack/Impact or the relevant partner dashboard for conversions and commissions.
-- Click tracking is a basic MVP counter and can include repeat clicks, bots or accidental clicks. It is not fraud-proof analytics.
-- Affiliate program acceptance, country eligibility, commission rates and link rules vary. Apply and follow each program's current terms before publishing links.
-- Clearly disclose affiliate links. Do not claim hands-on testing unless you actually tested the product. Verify features, compatibility, licensing and availability with the vendor/retailer.
-- Prices and product details change. This website intentionally has no price field.
-- The SQL script is intended for a new, empty Supabase project. Review before running on an existing database.
-- Add a contact email to the About/Disclosure pages before public launch, plus privacy policy/terms if your jurisdiction, analytics, hosting or affiliate partners require them.
+Configure the Supabase project URL and publishable key.
+
+Never add a service_role key to frontend code.
+
+### Step 3: Configure Database
+
+Open the Supabase SQL Editor.
+
+Execute the database schema from:
+
+```text
+supabase-schema.sql
+```
+
+Ensure the required tables, RLS policies, and administrator authorization are configured.
+
+### Step 4: Configure Storage
+
+Create a Supabase Storage bucket:
+
+```text
+product-images
+```
+
+Configure public image reading and administrator-only image uploads, updates, and deletions.
+
+### Step 5: Run Locally
+
+Install and run a static development server:
+
+```bash
+npx serve . -l 3000
+```
+
+Open the website:
+
+```text
+http://localhost:3000/index.html
+```
+
+Admin dashboard:
+
+```text
+http://localhost:3000/admin.html
+```
+
+---
+
+## 9. Deployment
+
+DevSelect is hosted using Cloudflare Workers.
+
+Production website:
+
+https://devselect.khairozzaman91.workers.dev
+
+GitHub repository:
+
+https://github.com/khairozzaman91/DevSelect
+
+Deployment must publish the latest project files to Cloudflare.
+
+GitHub pushes only update the repository. The live website changes after a successful deployment, unless automatic GitHub deployment is configured.
+
+---
+
+## 10. Affiliate Disclosure
+
+DevSelect participates in affiliate marketing programs.
+
+Some links on this website may be affiliate links. When visitors purchase products through these links, DevSelect may earn a commission at no additional cost to the buyer.
+
+Our recommendations aim to provide useful product information and help developers make informed decisions.
+
+---
+
+## 11. Future Improvements
+
+Potential future development:
+
+- Advanced product analytics.
+- Affiliate network performance tracking.
+- SEO improvements.
+- Sitemap and robots.txt.
+- Better product recommendation filtering.
+- Performance optimization.
+- More affiliate program integrations.
+- Automated content management improvements.
+- Enhanced admin dashboard analytics.
+
+---
+
+## 12. Project Goals
+
+DevSelect aims to build a trusted developer-focused recommendation platform.
+
+Our priorities:
+
+1. Provide useful product recommendations.
+2. Keep the website simple and easy to navigate.
+3. Help developers discover relevant tools and resources.
+4. Build organic traffic through content marketing and Pinterest.
+5. Generate affiliate revenue through relevant recommendations.
+6. Maintain a secure and manageable admin dashboard.
+
+---
+
+## 13. Author
+
+**Md. Khairozzaman**
+
+Backend Developer | Golang
+
+GitHub: https://github.com/khairozzaman91
+
+LinkedIn: https://www.linkedin.com/in/md-khairozzaman
+
+---
+
+**DevSelect — Smart Picks for Developers.**
