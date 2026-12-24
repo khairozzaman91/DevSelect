@@ -1,4 +1,3 @@
-javascript
 import { supabase, isConfigured } from "./supabase.js";
 
 import {
@@ -118,7 +117,6 @@ function renderProducts() {
         "aria-label",
         `Explore details for ${product.name || "this product"}`
       );
-
     } else {
       link.href = "#";
 
