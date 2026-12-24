@@ -1,8 +1,8 @@
-
+javascript
 import { supabase, isConfigured } from "./supabase.js";
+
 import {
   categories,
-  escapeHTML,
   setYears
 } from "./helpers.js";
 
@@ -31,7 +31,10 @@ function renderProducts() {
       product.brand,
       product.short_description,
       categories[product.category]
-    ].join(" ").toLowerCase();
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
 
     return matchesCategory && searchText.includes(searchTerm);
   });
@@ -62,9 +65,14 @@ function renderProducts() {
 
     if (product.image_url) {
       const image = document.createElement("img");
+
       image.src = product.image_url;
-      image.alt = product.name || "Product image";
+      image.alt = product.name
+        ? `${product.name} - Developer product`
+        : "Developer product image";
+
       image.loading = "lazy";
+      image.decoding = "async";
 
       imageContainer.appendChild(image);
     } else {
@@ -90,6 +98,7 @@ function renderProducts() {
 
     // Product details link
     const link = document.createElement("a");
+
     link.className = "btn btn-outline";
     link.textContent = "Explore Details";
 
@@ -97,20 +106,22 @@ function renderProducts() {
 
     if (slug) {
       const productUrl = new URL(
-        "product.html",
-        window.location.href
+        "/product",
+        window.location.origin
       );
 
       productUrl.searchParams.set("slug", slug);
 
       link.href = productUrl.href;
 
-      console.log("PRODUCT NAME:", product.name);
-      console.log("PRODUCT SLUG:", slug);
-      console.log("PRODUCT LINK:", link.href);
+      link.setAttribute(
+        "aria-label",
+        `Explore details for ${product.name || "this product"}`
+      );
 
     } else {
       link.href = "#";
+
       link.addEventListener("click", event => {
         event.preventDefault();
       });
@@ -163,8 +174,6 @@ async function loadProducts() {
     }
 
     products = data || [];
-
-    console.log("LOADED PRODUCTS:", products);
 
     renderProducts();
 
