@@ -1,5 +1,5 @@
-
 import { supabase, isConfigured } from "./supabase.js";
+
 import {
   categories,
   lines,
@@ -22,6 +22,152 @@ const slug = (
   ""
 ).trim();
 
+// =========================================
+// SEO HELPERS
+// =========================================
+
+function setMetaAttribute(attribute, key, value) {
+  if (!value) return;
+
+  let element = document.querySelector(
+    `meta[${attribute}="${key}"]`
+  );
+
+  if (!element) {
+    element = document.createElement("meta");
+    element.setAttribute(attribute, key);
+    document.head.appendChild(element);
+  }
+
+  element.setAttribute("content", value);
+}
+
+function setCanonical(url) {
+  let canonical = document.querySelector(
+    'link[rel="canonical"]'
+  );
+
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    document.head.appendChild(canonical);
+  }
+
+  canonical.href = url;
+}
+
+function updateProductSEO(product) {
+  const name = product.name || "Developer Product";
+
+  const description = (
+    product.meta_description ||
+    product.short_description ||
+    `Explore ${name}, its features, benefits, and practical details in this DevSelect recommendation.`
+  ).trim();
+
+  const title = (
+    product.seo_title ||
+    `${name} | DevSelect`
+  ).trim();
+
+  // Current product URL
+  const canonicalUrl = new URL(window.location.href);
+
+  canonicalUrl.search = "";
+  canonicalUrl.searchParams.set("slug", product.slug);
+
+  const pageUrl = canonicalUrl.href;
+
+  // Page title
+  document.title = title;
+
+  // Primary SEO
+  setMetaAttribute(
+    "name",
+    "description",
+    description
+  );
+
+  setMetaAttribute(
+    "name",
+    "robots",
+    "index, follow"
+  );
+
+  // Canonical URL
+  setCanonical(pageUrl);
+
+  // Open Graph
+  setMetaAttribute("property", "og:type", "product");
+  setMetaAttribute("property", "og:site_name", "DevSelect");
+  setMetaAttribute("property", "og:title", title);
+  setMetaAttribute("property", "og:description", description);
+  setMetaAttribute("property", "og:url", pageUrl);
+
+  if (product.image_url) {
+    setMetaAttribute(
+      "property",
+      "og:image",
+      product.image_url
+    );
+  }
+
+  // Twitter
+  setMetaAttribute("name", "twitter:card", "summary");
+  setMetaAttribute("name", "twitter:title", title);
+  setMetaAttribute("name", "twitter:description", description);
+
+  if (product.image_url) {
+    setMetaAttribute(
+      "name",
+      "twitter:image",
+      product.image_url
+    );
+  }
+
+  // Product Structured Data
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": name,
+    "description": description,
+    "url": pageUrl
+  };
+
+  if (product.image_url) {
+    structuredData.image = [product.image_url];
+  }
+
+  if (product.brand) {
+    structuredData.brand = {
+      "@type": "Brand",
+      "name": product.brand
+    };
+  }
+
+  if (product.category) {
+    structuredData.category =
+      categories[product.category] || product.category;
+  }
+
+  let schemaScript = document.querySelector(
+    "#product-structured-data"
+  );
+
+  if (!schemaScript) {
+    schemaScript = document.createElement("script");
+    schemaScript.type = "application/ld+json";
+    schemaScript.id = "product-structured-data";
+    document.head.appendChild(schemaScript);
+  }
+
+  schemaScript.textContent = JSON.stringify(structuredData);
+}
+
+// =========================================
+// ERROR HANDLING
+// =========================================
+
 function showError(message) {
   if (loading) loading.hidden = true;
   if (detail) detail.hidden = true;
@@ -31,8 +177,19 @@ function showError(message) {
     errorBox.hidden = false;
   }
 
+  // Do not index unavailable product pages
+  setMetaAttribute(
+    "name",
+    "robots",
+    "noindex, follow"
+  );
+
   console.error("Product page:", message);
 }
+
+// =========================================
+// TEXT HELPERS
+// =========================================
 
 function setText(id, value) {
   const element = document.getElementById(id);
@@ -74,6 +231,10 @@ function renderTextSection(sectionId, elementId, value) {
   section.hidden = !value;
 }
 
+// =========================================
+// AFFILIATE BUTTONS & CLICK TRACKING
+// =========================================
+
 function setupAffiliateButtons(product) {
   const url = safeExternal(product.affiliate_url);
 
@@ -92,8 +253,12 @@ function setupAffiliateButtons(product) {
 
     button.href = url;
     button.target = "_blank";
-    button.rel = "nofollow sponsored noopener noreferrer";
-    button.textContent = product.cta_text || "Check Product Details";
+
+    button.rel =
+      "nofollow sponsored noopener noreferrer";
+
+    button.textContent =
+      product.cta_text || "Check Product Details";
 
     button.addEventListener("click", () => {
       if (!supabase) return;
@@ -105,18 +270,31 @@ function setupAffiliateButtons(product) {
         })
         .then(({ error }) => {
           if (error) {
-            console.error("Click tracking failed:", error);
+            console.error(
+              "Click tracking failed:",
+              error
+            );
           }
         });
     });
   });
 }
 
+// =========================================
+// RENDER PRODUCT
+// =========================================
+
 function renderProduct(product) {
-  document.title = `${product.name} | DevSelect`;
+
+  // Update SEO before displaying the product
+  updateProductSEO(product);
 
   setText("detail-name", product.name);
-  setText("detail-short-description", product.short_description);
+
+  setText(
+    "detail-short-description",
+    product.short_description
+  );
 
   setText(
     "detail-brand",
@@ -134,7 +312,9 @@ function renderProduct(product) {
   if (image) {
     if (product.image_url) {
       image.src = product.image_url;
-      image.alt = product.name;
+      image.alt = product.name || "Product image";
+      image.loading = "eager";
+      image.decoding = "async";
       image.hidden = false;
     } else {
       image.hidden = true;
@@ -154,9 +334,20 @@ function renderProduct(product) {
     product.why_recommend
   );
 
-  renderList("detail-features", product.features);
-  renderList("detail-pros", product.pros);
-  renderList("detail-cons", product.cons);
+  renderList(
+    "detail-features",
+    product.features
+  );
+
+  renderList(
+    "detail-pros",
+    product.pros
+  );
+
+  renderList(
+    "detail-cons",
+    product.cons
+  );
 
   renderTextSection(
     "who-section",
@@ -164,7 +355,10 @@ function renderProduct(product) {
     product.who_should_use
   );
 
-  renderList("detail-use", product.use_cases);
+  renderList(
+    "detail-use",
+    product.use_cases
+  );
 
   renderTextSection(
     "compatibility-section",
@@ -186,9 +380,16 @@ function renderProduct(product) {
   if (detail) detail.hidden = false;
 }
 
+// =========================================
+// LOAD PUBLISHED PRODUCT
+// =========================================
+
 async function loadProduct() {
+
   if (!isConfigured || !supabase) {
-    showError("Unable to connect to the product database.");
+    showError(
+      "Unable to connect to the product database."
+    );
     return;
   }
 
@@ -208,20 +409,33 @@ async function loadProduct() {
       .maybeSingle();
 
     if (error) {
-      console.error("Supabase product query error:", error);
-      showError("Unable to retrieve product information.");
+      console.error(
+        "Supabase product query error:",
+        error
+      );
+
+      showError(
+        "Unable to retrieve product information."
+      );
+
       return;
     }
 
     if (!data) {
-      showError("Product could not be found.");
+      showError(
+        "Product could not be found."
+      );
+
       return;
     }
 
     renderProduct(data);
 
   } catch (error) {
-    console.error("Product loading failed:", error);
+    console.error(
+      "Product loading failed:",
+      error
+    );
 
     showError(
       "Unable to load this product. Please try again later."
@@ -229,4 +443,5 @@ async function loadProduct() {
   }
 }
 
+// Initialize
 loadProduct();

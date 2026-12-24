@@ -1,14 +1,40 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- Primary SEO: Updated dynamically by product.js -->
   <title>Product Details | DevSelect</title>
 
   <meta
     name="description"
+    content="Explore developer product recommendations, features, benefits, and practical insights from DevSelect."
+  >
+
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#081629">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="DevSelect">
+  <meta
+    property="og:title"
+    content="Product Details | DevSelect"
+  >
+  <meta
+    property="og:description"
+    content="Explore developer product recommendations from DevSelect."
+  >
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta
+    name="twitter:title"
+    content="Product Details | DevSelect"
+  >
+  <meta
+    name="twitter:description"
     content="Explore developer product recommendations from DevSelect."
   >
 
@@ -17,54 +43,218 @@
 
 <body>
 
-<header class="site-header">
-  <div class="container navbar">
-    <a href="index.html" class="logo">
-      Dev<span>Select</span>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container navbar">
+
+      <a href="index.html" class="logo">
+        Dev<span>Select</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Discover</a>
+        <a href="about.html">About</a>
+        <a href="disclosure.html">Disclosure</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="container product-detail-container">
+
+    <a href="index.html" class="back-link">
+      ← Back to Discover
     </a>
 
-    <nav class="main-nav">
-      <a href="index.html">Discover</a>
-      <a href="about.html">About</a>
-      <a href="disclosure.html">Disclosure</a>
-    </nav>
-  </div>
-</header>
+    <!-- LOADING -->
+    <div
+      id="product-loading"
+      class="loading-message"
+      aria-live="polite"
+    >
+      Loading product...
+    </div>
 
-<main class="container product-detail-container">
+    <!-- ERROR -->
+    <div
+      id="product-error"
+      class="error-message"
+      role="alert"
+      hidden
+    >
+      Product could not be found.
+    </div>
 
-  <a href="index.html" class="back-link">
-    ← Back to Discover
-  </a>
+    <!-- PRODUCT DETAILS -->
+    <article id="product-detail" hidden>
 
-  <div id="product-loading" class="loading-message">
-    Loading product...
-  </div>
+      <!-- PRODUCT HERO -->
+      <section class="product-detail-hero">
 
-  <div id="product-error" class="error-message" hidden>
-    Product could not be found.
-  </div>
+        <div class="detail-image">
+          <img
+            id="detail-image"
+            src=""
+            alt=""
+          >
+        </div>
 
-  <article id="product-detail" hidden>
+        <div class="detail-intro">
 
-    <section class="product-detail-hero">
+          <span
+            id="detail-category"
+            class="product-category"
+          ></span>
 
-      <div class="detail-image">
-        <img id="detail-image" src="" alt="">
-      </div>
+          <h1 id="detail-name"></h1>
 
-      <div class="detail-intro">
+          <p id="detail-short-description"></p>
 
-        <span id="detail-category" class="product-category"></span>
+          <p
+            id="detail-brand"
+            class="detail-brand"
+          ></p>
 
-        <h1 id="detail-name"></h1>
+          <a
+            id="affiliate-button"
+            class="btn btn-primary"
+            href="#"
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+          >
+            Visit Product
+          </a>
 
-        <p id="detail-short-description"></p>
+          <p class="affiliate-note">
+            This link may be an affiliate link. We may earn
+            a commission at no additional cost to you.
+          </p>
 
-        <p id="detail-brand" class="detail-brand"></p>
+        </div>
+
+      </section>
+
+      <!-- OVERVIEW -->
+      <section
+        class="detail-section"
+        id="overview-section"
+      >
+        <h2>Overview</h2>
+
+        <div
+          id="detail-overview"
+          class="detail-prose"
+        ></div>
+      </section>
+
+      <!-- WHY RECOMMEND -->
+      <section
+        class="detail-section"
+        id="why-section"
+      >
+        <h2>Why Consider This Product?</h2>
+
+        <div
+          id="detail-why"
+          class="detail-prose"
+        ></div>
+      </section>
+
+      <!-- FEATURES -->
+      <section
+        class="detail-section"
+        id="features-section"
+      >
+        <h2>Key Features</h2>
+
+        <ul
+          id="detail-features"
+          class="detail-list"
+        ></ul>
+      </section>
+
+      <!-- PROS AND CONS -->
+      <section class="detail-columns">
+
+        <div
+          class="detail-section"
+          id="pros-section"
+        >
+          <h2>Pros</h2>
+
+          <ul
+            id="detail-pros"
+            class="detail-list"
+          ></ul>
+        </div>
+
+        <div
+          class="detail-section"
+          id="cons-section"
+        >
+          <h2>Things to Consider</h2>
+
+          <ul
+            id="detail-cons"
+            class="detail-list"
+          ></ul>
+        </div>
+
+      </section>
+
+      <!-- WHO SHOULD USE -->
+      <section
+        class="detail-section"
+        id="who-section"
+      >
+        <h2>Who Should Use It?</h2>
+
+        <div
+          id="detail-who"
+          class="detail-prose"
+        ></div>
+      </section>
+
+      <!-- USE CASES -->
+      <section
+        class="detail-section"
+        id="use-section"
+      >
+        <h2>Use Cases</h2>
+
+        <ul
+          id="detail-use"
+          class="detail-list"
+        ></ul>
+      </section>
+
+      <!-- COMPATIBILITY -->
+      <section
+        class="detail-section"
+        id="compatibility-section"
+      >
+        <h2>Compatibility</h2>
+
+        <div
+          id="detail-compatibility"
+          class="detail-prose"
+        ></div>
+      </section>
+
+      <!-- FINAL THOUGHTS -->
+      <section
+        class="detail-section final-thoughts"
+        id="final-section"
+      >
+        <h2>Final Thoughts</h2>
+
+        <div
+          id="detail-final"
+          class="detail-prose"
+        ></div>
 
         <a
-          id="affiliate-button"
+          id="final-affiliate-button"
           class="btn btn-primary"
           href="#"
           target="_blank"
@@ -73,99 +263,39 @@
           Visit Product
         </a>
 
-        <p class="affiliate-note">
-          This link may be an affiliate link. We may earn
-          a commission at no additional cost to you.
-        </p>
+      </section>
 
-      </div>
+    </article>
 
-    </section>
+  </main>
 
-    <section class="detail-section" id="overview-section">
-      <h2>Overview</h2>
-      <div id="detail-overview" class="detail-prose"></div>
-    </section>
+  <!-- FOOTER -->
+  <footer class="site-footer">
 
-    <section class="detail-section" id="why-section">
-      <h2>Why Consider This Product?</h2>
-      <div id="detail-why" class="detail-prose"></div>
-    </section>
+    <div class="container footer-content">
 
-    <section class="detail-section" id="features-section">
-      <h2>Key Features</h2>
-      <ul id="detail-features" class="detail-list"></ul>
-    </section>
-
-    <section class="detail-columns">
-
-      <div class="detail-section" id="pros-section">
-        <h2>Pros</h2>
-        <ul id="detail-pros" class="detail-list"></ul>
-      </div>
-
-      <div class="detail-section" id="cons-section">
-        <h2>Things to Consider</h2>
-        <ul id="detail-cons" class="detail-list"></ul>
-      </div>
-
-    </section>
-
-    <section class="detail-section" id="who-section">
-      <h2>Who Should Use It?</h2>
-      <div id="detail-who" class="detail-prose"></div>
-    </section>
-
-    <section class="detail-section" id="use-section">
-      <h2>Use Cases</h2>
-      <ul id="detail-use" class="detail-list"></ul>
-    </section>
-
-    <section class="detail-section" id="compatibility-section">
-      <h2>Compatibility</h2>
-      <div id="detail-compatibility" class="detail-prose"></div>
-    </section>
-
-    <section class="detail-section final-thoughts" id="final-section">
-      <h2>Final Thoughts</h2>
-      <div id="detail-final" class="detail-prose"></div>
-
-      <a
-        id="final-affiliate-button"
-        class="btn btn-primary"
-        href="#"
-        target="_blank"
-        rel="nofollow sponsored noopener noreferrer"
-      >
-        Visit Product
+      <a href="index.html" class="logo">
+        Dev<span>Select</span>
       </a>
-    </section>
 
-  </article>
+      <p>Smart Picks for Developers.</p>
 
-</main>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="disclosure.html">Affiliate Disclosure</a>
+      </div>
 
-<footer class="site-footer">
-  <div class="container footer-content">
-    <a href="index.html" class="logo">
-      Dev<span>Select</span>
-    </a>
+      <p class="copyright">
+        © <span data-year></span> DevSelect.
+        All rights reserved.
+      </p>
 
-    <p>Smart Picks for Developers.</p>
-
-    <div class="footer-links">
-      <a href="about.html">About</a>
-      <a href="disclosure.html">Affiliate Disclosure</a>
     </div>
 
-    <p class="copyright">
-      © <span data-year></span> DevSelect.
-      All rights reserved.
-    </p>
-  </div>
-</footer>
+  </footer>
 
-<script type="module" src="js/product.js"></script>
+  <!-- JAVASCRIPT -->
+  <script type="module" src="js/product.js"></script>
 
 </body>
 </html>
