@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://devselect.khairozzaman91.workers.dev/sitemap.xml
