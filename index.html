@@ -1,14 +1,16 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <meta
     name="description"
-    content="Thoughtful picks for developers: software, coding books, gadgets and desk setup accessories."
+    content="Discover carefully selected software, programming books and developer gadgets with practical buying guidance."
   >
+
+  <meta name="theme-color" content="#081629">
 
   <title>DevSelect — Smart Picks for Developers</title>
 
@@ -16,144 +18,231 @@
 </head>
 
 <body>
+
+  <!-- HEADER -->
   <header class="site-header">
-    <a class="logo" href="index.html">
-      Dev<span>Select</span>
-    </a>
+    <div class="header-inner">
 
-    <nav>
-      <a href="index.html">Discover</a>
-      <a href="about.html">About</a>
-      <a href="disclosure.html">Disclosure</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <p class="eyebrow">BUILT FOR THE WAY DEVELOPERS WORK</p>
-
-      <h1>
-        Find tools that make<br>
-        <span>good work better.</span>
-      </h1>
-
-      <p class="hero-copy">
-        Curated software, programming books, developer gadgets and desk
-        essentials — with practical guidance to help you choose.
-      </p>
-
-      <a class="button button-light" href="#discover">
-        Explore recommendations <span>↘</span>
+      <a class="logo" href="index.html">
+        Dev<span>Select</span>
       </a>
 
-      <div class="hero-note">
-        Independent recommendations · Useful details · No unnecessary noise
+      <nav aria-label="Main navigation">
+        <a href="index.html" class="active">Discover</a>
+        <a href="about.html">About</a>
+        <a href="disclosure.html">Disclosure</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-inner">
+
+        <p class="eyebrow">BUILT FOR THE WAY DEVELOPERS WORK</p>
+
+        <h1>
+          Find tools that make
+          <br>
+          <span>good work better.</span>
+        </h1>
+
+        <p class="hero-copy">
+          Discover useful software, programming books and developer
+          gadgets. Explore practical recommendations and find the
+          right tools for your workflow.
+        </p>
+
+        <a class="button button-primary" href="#discover">
+          Explore recommendations <span>↘</span>
+        </a>
+
+        <div class="hero-note">
+          <span>Independent recommendations</span>
+          <span class="note-dot">·</span>
+          <span>Practical product insights</span>
+          <span class="note-dot">·</span>
+          <span>No unnecessary noise</span>
+        </div>
+
       </div>
     </section>
 
-    <section class="section" id="discover">
+
+    <!-- DISCOVER SECTION -->
+    <section class="section discover-section" id="discover">
+
+      <!-- SECTION HEADING -->
       <div class="section-heading">
+
         <div>
           <p class="eyebrow">THE DEVSELECT EDIT</p>
           <h2>Explore the collection</h2>
+          <p class="section-description">
+            Thoughtful picks for your developer journey.
+          </p>
         </div>
 
-        <p class="muted">
-          A focused shortlist for your developer journey.
-        </p>
       </div>
 
+
+      <!-- CATEGORY CARDS -->
       <div class="category-grid">
-        <button class="category-card active" data-category="all">
-          <span>✳</span>
+
+        <button
+          type="button"
+          class="category-card active"
+          data-category="all"
+        >
+          <span class="category-icon">✳</span>
           <b>All picks</b>
           <small>Browse everything</small>
         </button>
 
-        <button class="category-card" data-category="software">
-          <span>⌘</span>
+        <button
+          type="button"
+          class="category-card"
+          data-category="software"
+        >
+          <span class="category-icon">⌘</span>
           <b>Software & tools</b>
           <small>Apps and services</small>
         </button>
 
-        <button class="category-card" data-category="books">
-          <span>▤</span>
+        <button
+          type="button"
+          class="category-card"
+          data-category="books"
+        >
+          <span class="category-icon">▤</span>
           <b>Coding books</b>
           <small>Learn and go deeper</small>
         </button>
 
-        <button class="category-card" data-category="gadgets">
-          <span>⌨</span>
+        <button
+          type="button"
+          class="category-card"
+          data-category="gadgets"
+        >
+          <span class="category-icon">⌨</span>
           <b>Developer gadgets</b>
           <small>Gear for daily work</small>
         </button>
 
-        <button class="category-card" data-category="accessories">
-          <span>◫</span>
-          <b>Setup accessories</b>
-          <small>Improve your workspace</small>
-        </button>
       </div>
 
+
+      <!-- PRODUCT TOOLBAR -->
       <div class="toolbar">
-        <div>
+
+        <div class="toolbar-heading">
           <h3>Recommended for developers</h3>
+
           <p id="result-count" class="muted">
-            Loading recommendations…
+            Loading recommendations...
           </p>
         </div>
 
-        <input
-          id="search"
-          type="search"
-          placeholder="Search products…"
-          aria-label="Search products"
-        >
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+
+          <input
+            id="search"
+            type="search"
+            placeholder="Search products..."
+            aria-label="Search products"
+          >
+        </div>
+
       </div>
 
+
+      <!-- PRODUCT GRID -->
       <div id="product-grid" class="product-grid">
+
         <div class="empty-state">
-          Loading the collection…
+          Loading the collection...
         </div>
+
       </div>
+
     </section>
 
+
+    <!-- ABOUT CTA -->
     <section class="newsletter-band">
-      <div>
+
+      <div class="newsletter-content">
+
         <p class="eyebrow">A BETTER DEVELOPER TOOLKIT</p>
 
         <h2>Choose with confidence.</h2>
 
         <p>
-          We focus on what a product does, who it helps, and what to
-          consider before you buy.
+          We focus on what a product does, who it helps, and what
+          to consider before you buy.
         </p>
+
       </div>
 
-      <a class="button button-dark" href="about.html">
-        How DevSelect works ↗
+      <a class="button button-secondary" href="about.html">
+        How DevSelect works <span>↗</span>
       </a>
+
     </section>
+
   </main>
 
-  <footer>
-    <a class="logo" href="index.html">
-      Dev<span>Select</span>
-    </a>
 
-    <p>Smart Picks for Developers.</p>
+  <!-- FOOTER -->
+  <footer class="site-footer">
 
-    <div>
-      <a href="about.html">About</a>
-      <a href="disclosure.html">Affiliate Disclosure</a>
+    <div class="footer-inner">
+
+      <div class="footer-top">
+
+        <div class="footer-brand">
+
+          <a class="logo" href="index.html">
+            Dev<span>Select</span>
+          </a>
+
+          <p>Smart Picks for Developers.</p>
+
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html">Discover</a>
+          <a href="about.html">About</a>
+          <a href="disclosure.html">Affiliate Disclosure</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <small>
+          © <span data-year></span> DevSelect.
+          All rights reserved.
+        </small>
+
+        <small>
+          Product details may change. Check the retailer for current information.
+        </small>
+
+      </div>
+
     </div>
 
-    <small>
-      © <span data-year></span> DevSelect.
-      Product details may change; check the retailer for current information.
-    </small>
   </footer>
 
+
+  <!-- JAVASCRIPT -->
   <script type="module" src="js/public.js"></script>
+
 </body>
 </html>
