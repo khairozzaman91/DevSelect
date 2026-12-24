@@ -1,16 +1,25 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- Primary SEO -->
+  <title>Best Developer Tools & Programming Books | DevSelect</title>
+
   <meta
     name="description"
-    content="Discover carefully selected software, programming books and developer gadgets with practical buying guidance."
+    content="Discover useful developer tools, programming books, and coding gadgets. Explore practical recommendations to improve your development workflow."
   >
 
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#081629">
+
+  <link
+    rel="canonical"
+    href="https://devselect.khairozzaman91.workers.dev/"
+  >
 
   <!-- Google Search Console Verification -->
   <meta
@@ -18,11 +27,46 @@
     content="7V7R_EKjQQ81riV5nA1yq65bGDX9J5gDbnf2cIRbW2I"
   >
 
-  <title>DevSelect — Smart Picks for Developers</title>
+  <!-- Open Graph / Facebook / Pinterest -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevSelect">
+  <meta
+    property="og:title"
+    content="Best Developer Tools & Programming Books | DevSelect"
+  >
+  <meta
+    property="og:description"
+    content="Explore useful software, programming books, and developer gadgets with practical recommendations for developers."
+  >
+  <meta
+    property="og:url"
+    content="https://devselect.khairozzaman91.workers.dev/"
+  >
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta
+    name="twitter:title"
+    content="Best Developer Tools & Programming Books | DevSelect"
+  >
+  <meta
+    name="twitter:description"
+    content="Discover useful software, coding books, and developer gadgets. Find practical recommendations for your developer workflow."
+  >
+
+  <!-- Website Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "DevSelect",
+    "alternateName": "DevSelect - Smart Picks for Developers",
+    "url": "https://devselect.khairozzaman91.workers.dev/"
+  }
+  </script>
 
   <link rel="stylesheet" href="styles.css">
 </head>
-
 
 <body>
 
@@ -30,19 +74,18 @@
   <header class="site-header">
     <div class="header-inner">
 
-      <a class="logo" href="index.html">
+      <a class="logo" href="index.html" aria-label="DevSelect Home">
         Dev<span>Select</span>
       </a>
 
       <nav aria-label="Main navigation">
-        <a href="index.html" class="active">Discover</a>
+        <a href="index.html" class="active" aria-current="page">Discover</a>
         <a href="about.html">About</a>
         <a href="disclosure.html">Disclosure</a>
       </nav>
 
     </div>
   </header>
-
 
   <main>
 
@@ -53,15 +96,15 @@
         <p class="eyebrow">BUILT FOR THE WAY DEVELOPERS WORK</p>
 
         <h1>
-          Find tools that make
+          Discover the best
           <br>
-          <span>good work better.</span>
+          <span>tools for developers.</span>
         </h1>
 
         <p class="hero-copy">
-          Discover useful software, programming books and developer
-          gadgets. Explore practical recommendations and find the
-          right tools for your workflow.
+          Explore useful developer tools, programming books, and coding
+          gadgets. Discover practical recommendations, compare useful
+          features, and find products that fit your development workflow.
         </p>
 
         <a class="button button-primary" href="#discover">
@@ -79,7 +122,6 @@
       </div>
     </section>
 
-
     <!-- DISCOVER SECTION -->
     <section class="section discover-section" id="discover">
 
@@ -88,14 +130,14 @@
 
         <div>
           <p class="eyebrow">THE DEVSELECT EDIT</p>
-          <h2>Explore the collection</h2>
+          <h2>Explore Developer Tools, Books & Gadgets</h2>
           <p class="section-description">
-            Thoughtful picks for your developer journey.
+            Thoughtful recommendations to help you learn, build,
+            and improve your developer workflow.
           </p>
         </div>
 
       </div>
-
 
       <!-- CATEGORY CARDS -->
       <div class="category-grid">
@@ -126,7 +168,7 @@
           data-category="books"
         >
           <span class="category-icon">▤</span>
-          <b>Coding books</b>
+          <b>Programming books</b>
           <small>Learn and go deeper</small>
         </button>
 
@@ -142,12 +184,11 @@
 
       </div>
 
-
       <!-- PRODUCT TOOLBAR -->
       <div class="toolbar">
 
         <div class="toolbar-heading">
-          <h3>Recommended for developers</h3>
+          <h3>Recommended for Developers</h3>
 
           <p id="result-count" class="muted">
             Loading recommendations...
@@ -160,16 +201,19 @@
           <input
             id="search"
             type="search"
-            placeholder="Search products..."
-            aria-label="Search products"
+            placeholder="Search developer tools, books..."
+            aria-label="Search developer products"
           >
         </div>
 
       </div>
 
-
       <!-- PRODUCT GRID -->
-      <div id="product-grid" class="product-grid">
+      <div
+        id="product-grid"
+        class="product-grid"
+        aria-live="polite"
+      >
 
         <div class="empty-state">
           Loading the collection...
@@ -178,7 +222,6 @@
       </div>
 
     </section>
-
 
     <!-- ABOUT CTA -->
     <section class="newsletter-band">
@@ -191,7 +234,8 @@
 
         <p>
           We focus on what a product does, who it helps, and what
-          to consider before you buy.
+          to consider before you buy. Our goal is to make discovering
+          useful developer products easier.
         </p>
 
       </div>
@@ -203,7 +247,6 @@
     </section>
 
   </main>
-
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -247,9 +290,9 @@
 
   </footer>
 
-
   <!-- JAVASCRIPT -->
   <script type="module" src="js/public.js"></script>
 
 </body>
 </html>
+```
