@@ -1,291 +1,191 @@
 # DevSelect — Smart Picks for Developers
 
-**Discover the right tools, books, gadgets, and accessories for your developer journey.**
+**Discover useful software, programming books, and gadgets for developers.**
 
-DevSelect is an affiliate recommendation website designed to help developers discover useful software, programming books, developer gadgets, and workspace accessories.
+DevSelect is a simple affiliate marketing website focused on helping developers discover useful products and resources.
 
-The platform provides carefully organized product recommendations with practical descriptions, features, benefits, pros and cons, and direct affiliate links.
+The website primarily targets customers in the **United States (USA)** and other English-speaking markets.
 
-Our goal is to help developers make informed purchasing decisions without unnecessary noise.
+Our goal is to provide helpful product recommendations and generate affiliate commissions through relevant product links.
 
 ---
 
-## 1. Project Overview
+## 1. Main Purpose
 
-DevSelect is a content-focused affiliate marketing platform targeting developers and technology enthusiasts worldwide, particularly audiences in the USA, UK, Canada, and Australia.
+DevSelect helps visitors discover products related to software development and programming.
 
-The platform has two main parts:
+Visitors can:
 
-- **Public Website:** Visitors can browse recommendations and explore product details without creating an account.
-- **Admin Dashboard:** Authorized administrators can manage products, upload images, publish recommendations, and monitor product clicks.
+- Browse recommended products.
+- Explore products by category.
+- Search for specific products.
+- Read product descriptions and features.
+- Compare product benefits and limitations.
+- Visit retailer websites through affiliate links.
 
-Visitors do not need to register or log in.
+Visitors do not need to create an account or log in.
 
-Only authorized administrators can access the management dashboard.
+Product prices are intentionally not displayed because retailer prices may change.
 
-## 2. Main Features
+---
 
-### Public Website
+## 2. Product Categories
 
-- Modern and responsive user interface.
-- Browse all published recommendations.
-- Filter products by category.
-- Search products by name.
-- Dedicated product details pages.
-- Product images and descriptions.
-- Features, benefits, pros, and cons.
-- Recommended use cases and compatibility information.
-- Direct affiliate links.
-- Affiliate disclosure page.
-- About page.
-- No public user registration or login.
-- No product prices displayed.
-
-### Product Categories
+DevSelect focuses on three categories:
 
 | Category | Description |
 |---|---|
-| Software & Developer Tools | Software, applications, and developer services |
+| Software & Developer Tools | Useful software, applications, and developer services |
 | Coding & Programming Books | Programming and technical books |
-| Developer Gadgets | Useful gadgets for developers |
-| Developer Setup Accessories | Workspace and desk accessories |
-
-### Admin Dashboard
-
-- Secure administrator login using Supabase Authentication.
-- Admin allowlist authorization.
-- Dashboard statistics.
-- Add new products.
-- Edit existing products.
-- Delete products.
-- Upload product images from a local computer.
-- Manage product categories.
-- Add affiliate URLs.
-- Write product descriptions and recommendations.
-- Set products as Featured.
-- Save products as Draft.
-- Publish and unpublish products.
-- View product click statistics.
-- Monitor popular products.
-
-### Affiliate Link Management
-
-Each product can have its own affiliate URL.
-
-Supported affiliate networks can include:
-
-- Amazon Associates
-- PartnerStack
-- Other affiliate networks
-
-The administrator provides the affiliate URL when adding or editing a product.
-
-When visitors click the product's affiliate button, they are redirected to the configured affiliate destination.
-
-### Click Tracking
-
-DevSelect records product click events.
-
-The admin dashboard can use this information to identify:
-
-- Total product clicks.
-- Popular products.
-- Products receiving more visitor interest.
-- Products that may need better descriptions or presentation.
-
-Click tracking measures link clicks, not confirmed purchases or affiliate commissions.
+| Developer Gadgets | Useful gadgets and technology products |
 
 ---
 
-## 3. Technology Stack
+## 3. How Affiliate Marketing Works
+
+DevSelect earns revenue through affiliate marketing programs.
+
+Potential affiliate networks include:
+
+- Amazon Associates
+- PartnerStack
+- Other relevant affiliate programs
+
+### Visitor Journey
+
+1. A visitor discovers a product on DevSelect.
+2. The visitor opens its details page.
+3. The visitor reads the product information.
+4. The visitor clicks the affiliate button.
+5. DevSelect records the click event.
+6. The visitor is redirected to the retailer's website.
+7. If the visitor makes an eligible purchase, DevSelect may earn a commission.
+
+Affiliate commissions depend on the respective affiliate program's terms.
+
+**Note:** Click tracking records link clicks, not confirmed purchases or commissions.
+
+---
+
+## 4. Admin Dashboard — How to Add and Publish Products
+
+The Admin Dashboard allows the website administrator to manage all product recommendations.
+
+Only authorized administrators can access this dashboard.
+
+### Step 1: Admin Login
+
+Open the Admin Dashboard:
+
+```text
+https://devselect.khairozzaman91.workers.dev/admin.html
+```
+
+Enter the authorized administrator email and password, then click **Login**.
+
+### Step 2: Add a New Product
+
+Open the **Add New Product** section in the dashboard.
+
+Fill in the product form.
+
+| Field | What to Enter |
+|---|---|
+| Product Name | Full product or book name |
+| Brand / Publisher | Brand or publisher name |
+| Category | Software, Books, or Gadgets |
+| Product Image | Upload the product image |
+| Short Description | Brief product introduction |
+| Product Overview | Explain what the product does |
+| Why We Recommend It | Explain its benefits and usefulness |
+| Features | Important product features |
+| Pros | Positive aspects |
+| Cons | Limitations or things to consider |
+| Target Users | Who may benefit from it |
+| Use Cases | Where or how it can be used |
+| Compatibility | Supported platforms or requirements |
+| Final Thoughts | Short concluding recommendation |
+| Affiliate Network | Amazon, PartnerStack, etc. |
+| Affiliate URL | Your affiliate tracking link |
+| CTA Text | Text displayed on the affiliate button |
+
+Only provide accurate product information. Do not include fabricated reviews or unsupported claims.
+
+### Step 3: Upload Product Image
+
+1. Select an image from your computer.
+2. Upload it through the product image field.
+3. The image is stored in Supabase Storage.
+4. The website uses the stored image when displaying the product.
+
+Use a clear and relevant product image.
+
+### Step 4: Add Affiliate Link
+
+1. Obtain the product's affiliate URL from your affiliate network.
+2. Select the appropriate affiliate network.
+3. Paste the affiliate URL into the Affiliate URL field.
+4. Set the CTA button text.
+
+Check that the affiliate URL is correct before publishing.
+
+### Step 5: Save or Publish
+
+The administrator can choose:
+
+**Save as Draft**
+- Saves the product information.
+- Keeps the product hidden from public visitors.
+
+**Publish**
+- Saves the product as published.
+- Makes it available on the public website.
+- Allows visitors to browse its details and affiliate link.
+
+### Step 6: Verify the Product
+
+After publishing:
+
+1. Open the public homepage.
+2. Find the newly published product.
+3. Check its title, image, category, and description.
+4. Open its details page.
+5. Test the affiliate button.
+
+### Step 7: Manage Existing Products
+
+The administrator can:
+
+- Edit product information.
+- Update product images.
+- Change affiliate URLs.
+- Publish draft products.
+- Unpublish existing products.
+- Delete products.
+- Monitor product click statistics.
+
+
+## 5. Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | HTML5 | Website structure |
-| CSS3 | Responsive styling and design |
-| JavaScript (ES Modules) | Frontend functionality |
-| Supabase | Backend services |
-| Supabase Auth | Admin authentication |
-| PostgreSQL | Database |
+| CSS3 | Website design and responsive layout |
+| JavaScript | Website functionality |
+| Supabase | Database and managed application services |
+| Supabase Authentication | Admin login |
+| PostgreSQL | Product and click data |
 | Supabase Storage | Product image storage |
-| Row Level Security (RLS) | Database access control |
-| Cloudflare Workers | Website hosting and deployment |
-| Git & GitHub | Version control and source code management |
+| Cloudflare | Website hosting |
+| Git & GitHub | Version control |
 
-## 4. System Architecture
-
-DevSelect uses a lightweight serverless architecture.
-
-```text
-                  Visitors
-                     |
-                     v
-              Public Website
-                     |
-                     v
-              JavaScript Modules
-                     |
-                     v
-                Supabase
-              /     |      \
-             /      |       \
-        Database   Storage   Auth
-             |       |        |
-             v       v        v
-         Products  Images   Admin
-             |
-             v
-        Click Events
-```
-
-### Public Website Flow
-
-1. Visitor opens the website.
-2. JavaScript fetches published products from Supabase.
-3. Products are displayed by category.
-4. Visitor opens a product details page.
-5. Visitor clicks the affiliate button.
-6. The click event is recorded.
-7. Visitor is redirected to the affiliate destination.
-
-### Admin Flow
-
-1. Administrator opens the admin dashboard.
-2. Administrator logs in using Supabase Authentication.
-3. The system checks administrator authorization.
-4. Authorized administrators can manage products.
-5. Product information is stored in PostgreSQL.
-6. Product images are stored in Supabase Storage.
-7. Published products automatically become available on the public website.
+The website does not require a custom backend server. Supabase provides the managed services used by the application.
 
 ---
 
-## 5. Project Structure
 
-```text
-DevSelect/
-│
-├── index.html
-├── product.html
-├── about.html
-├── disclosure.html
-├── admin.html
-│
-├── styles.css
-│
-├── js/
-│   ├── supabase.js
-│   ├── helpers.js
-│   ├── public.js
-│   ├── product.js
-│   └── admin.js
-│
-├── supabase-schema.sql
-│
-├── .gitignore
-│
-└── README.md
-```
 
-### File Responsibilities
-
-| File | Responsibility |
-|---|---|
-| index.html | Public homepage |
-| product.html | Product details page |
-| about.html | About DevSelect |
-| disclosure.html | Affiliate disclosure |
-| admin.html | Admin dashboard |
-| styles.css | Website styling |
-| supabase.js | Supabase client configuration |
-| helpers.js | Shared utility functions |
-| public.js | Public product listing and filtering |
-| product.js | Product details and affiliate click handling |
-| admin.js | Admin authentication and product management |
-| supabase-schema.sql | Database schema and security policies |
-
----
-
-## 6. Database Design
-
-DevSelect uses PostgreSQL through Supabase.
-
-### Main Tables
-
-**admin_users**
-
-Stores authorized administrator user IDs.
-
-**products**
-
-Stores product information, including:
-
-- Product name
-- Slug
-- Category
-- Brand
-- Image URL
-- Short description
-- Product overview
-- Why we recommend it
-- Features
-- Pros and cons
-- Target users
-- Use cases
-- Compatibility
-- Final thoughts
-- Affiliate network
-- Affiliate URL
-- CTA text
-- SEO title
-- Meta description
-- Featured status
-- Publication status
-- Created and updated timestamps
-
-**click_events**
-
-Stores product affiliate click events for analytics.
-
-### Product Publication Status
-
-Products can have two main statuses:
-
-- **Draft:** Not visible on the public website.
-- **Published:** Automatically available on the public website.
-
----
-
-## 7. Security
-
-Security is an important part of DevSelect.
-
-Implemented security design includes:
-
-- Supabase Authentication for administrators.
-- Admin allowlist authorization.
-- PostgreSQL Row Level Security (RLS).
-- Public read access restricted to published products.
-- Admin-only product management.
-- Admin-only access to click analytics.
-- Restricted image uploads.
-- Public read access to product images.
-
-**Important:** The Supabase publishable key can be used in frontend code. Never expose the Supabase service_role or secret key in browser JavaScript or public GitHub repositories.
-
----
-
-## 8. Local Development Setup
-
-### Prerequisites
-
-- Node.js
-- npm
-- Git
-- A Supabase project
-- VS Code
-
-### Step 1: Clone Repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/khairozzaman91/DevSelect.git
@@ -293,126 +193,76 @@ git clone https://github.com/khairozzaman91/DevSelect.git
 cd DevSelect
 ```
 
-### Step 2: Configure Supabase
+### Configure Supabase
 
-Open:
+Open `js/supabase.js` and configure your Supabase project URL and publishable key.
 
-```text
-js/supabase.js
-```
+Never expose a Supabase service_role or secret key in frontend code.
 
-Configure the Supabase project URL and publishable key.
+### Run Locally
 
-Never add a service_role key to frontend code.
-
-### Step 3: Configure Database
-
-Open the Supabase SQL Editor.
-
-Execute the database schema from:
-
-```text
-supabase-schema.sql
-```
-
-Ensure the required tables, RLS policies, and administrator authorization are configured.
-
-### Step 4: Configure Storage
-
-Create a Supabase Storage bucket:
-
-```text
-product-images
-```
-
-Configure public image reading and administrator-only image uploads, updates, and deletions.
-
-### Step 5: Run Locally
-
-Install and run a static development server:
+Open a terminal inside the project directory:
 
 ```bash
-npx serve . -l 3000
+py -m http.server 5500
 ```
 
-Open the website:
+Homepage:
 
 ```text
-http://localhost:3000/index.html
+http://localhost:5500/index.html
 ```
 
-Admin dashboard:
+Admin Dashboard:
 
 ```text
-http://localhost:3000/admin.html
+http://localhost:5500/admin.html
 ```
 
 ---
 
-## 9. Deployment
+## 8. Deployment
 
-DevSelect is hosted using Cloudflare Workers.
-
-Production website:
+**Production Website:**
 
 https://devselect.khairozzaman91.workers.dev
 
-GitHub repository:
+**GitHub Repository:**
 
 https://github.com/khairozzaman91/DevSelect
 
-Deployment must publish the latest project files to Cloudflare.
-
-GitHub pushes only update the repository. The live website changes after a successful deployment, unless automatic GitHub deployment is configured.
+The website is deployed using Cloudflare. Changes pushed to GitHub become available on the live website after a successful deployment.
 
 ---
 
-## 10. Affiliate Disclosure
+## 9. Affiliate Disclosure
 
 DevSelect participates in affiliate marketing programs.
 
-Some links on this website may be affiliate links. When visitors purchase products through these links, DevSelect may earn a commission at no additional cost to the buyer.
+Some links on this website are affiliate links. If visitors purchase eligible products through these links, DevSelect may earn a commission at no additional cost to the buyer.
 
-Our recommendations aim to provide useful product information and help developers make informed decisions.
-
----
-
-## 11. Future Improvements
-
-Potential future development:
-
-- Advanced product analytics.
-- Affiliate network performance tracking.
-- SEO improvements.
-- Sitemap and robots.txt.
-- Better product recommendation filtering.
-- Performance optimization.
-- More affiliate program integrations.
-- Automated content management improvements.
-- Enhanced admin dashboard analytics.
+Our goal is to provide useful and relevant product information to help visitors make informed decisions.
 
 ---
 
-## 12. Project Goals
+## 10. Marketing Strategy
 
-DevSelect aims to build a trusted developer-focused recommendation platform.
+DevSelect focuses on attracting visitors primarily from the United States through organic marketing.
 
-Our priorities:
+Main traffic sources:
 
-1. Provide useful product recommendations.
-2. Keep the website simple and easy to navigate.
-3. Help developers discover relevant tools and resources.
-4. Build organic traffic through content marketing and Pinterest.
-5. Generate affiliate revenue through relevant recommendations.
-6. Maintain a secure and manageable admin dashboard.
+- Pinterest.
+- Search engines.
+- Developer-focused content.
+- Product recommendation posts.
+
+The focus is on relevant recommendations rather than unrelated products.
 
 ---
 
-## 13. Author
+## 11. Author
 
 **Md. Khairozzaman**
-
-Backend Developer | Golang
 
 GitHub: https://github.com/khairozzaman91
 
