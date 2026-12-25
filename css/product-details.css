@@ -92,7 +92,10 @@
 }
 
 .detail-prose {
-  color: var(--muted);
+  max-width: 75ch;
+  color: #2F4050;
+  font-size: 17px;
+  line-height: 1.8;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
