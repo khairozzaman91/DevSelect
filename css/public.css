@@ -7,14 +7,14 @@
 
 .hero {
   width: 100%;
-  min-height: 465px;
+  min-height: 0;
   display: flex;
   align-items: center;
-  padding: 70px 32px;
+  padding: 36px 32px;
   color: #FFFFFF;
   background:
-    radial-gradient(circle at 85% 25%, rgba(232,121,0,.15), transparent 32%),
-    linear-gradient(115deg, #102A43 0%, #081629 100%);
+    radial-gradient(circle at 85% 25%, rgba(243, 138, 26, 0.18), transparent 35%),
+    linear-gradient(115deg, #466565 0%, #3e595e 100%);
 }
 
 .hero-inner {
@@ -36,12 +36,12 @@
 
 .hero h1 {
   max-width: 780px;
-  margin: 18px 0;
+  margin: 16px 0 20px;
   color: #FFFFFF;
-  font-size: clamp(42px, 6vw, 68px);
+  font-size: clamp(38px, 5vw, 58px);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -2px;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
 }
 
 .hero h1 span {
@@ -49,21 +49,23 @@
 }
 
 .hero-copy {
-  max-width: 620px;
-  margin-bottom: 27px;
-  color: #C5D1DC;
-  font-size: 16px;
-  line-height: 1.8;
+  max-width: 640px;
+  margin-bottom: 24px;
+  color: #D5DEE6;
+  font-size: 17px;
+  line-height: 1.7;
+  text-wrap: pretty;
 }
+
 
 .hero-note {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-top: 23px;
+  margin-top: 20px;
   color: #AFC0CF;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .note-dot {
