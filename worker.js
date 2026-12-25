@@ -21,6 +21,14 @@ function escapeXml(value) {
 }
 
 // =========================================
+// SHORT SLUG
+// =========================================
+
+function createShortSlug(slug) {
+  return slug.split("-").slice(0, 2).join("-");
+}
+
+// =========================================
 // SITEMAP
 // =========================================
 
@@ -66,13 +74,17 @@ async function generateSitemap() {
   const urls = [
     `${SITE_URL}/`,
     ...products.map(product =>
-      `${SITE_URL}/${encodeURIComponent(product.slug)}`
+      `${SITE_URL}/p/${encodeURIComponent(
+        createShortSlug(product.slug)
+      )}`
     )
   ];
 
+  const uniqueUrls = [...new Set(urls)];
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(url => `
+${uniqueUrls.map(url => `
   <url>
     <loc>${escapeXml(url)}</loc>
   </url>
@@ -114,7 +126,45 @@ async function findPublishedProduct(slug) {
 
   const products = await response.json();
 
-  return products.length > 0;
+  return products.length > 0 ? products[0].slug : null;
+}
+
+// =========================================
+// FIND PRODUCT BY SHORT SLUG
+// =========================================
+
+async function findProductByShortSlug(shortSlug) {
+  const endpoint = new URL(
+    `${SUPABASE_URL}/rest/v1/products`
+  );
+
+  endpoint.searchParams.set("select", "slug");
+  endpoint.searchParams.set(
+    "slug",
+    `like.${shortSlug}*`
+  );
+  endpoint.searchParams.set("status", "eq.published");
+  endpoint.searchParams.set("limit", "2");
+
+  const response = await fetch(endpoint, {
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error("Short product lookup failed.");
+  }
+
+  const products = await response.json();
+
+  // Avoid opening the wrong product if short slugs collide.
+  if (products.length !== 1) {
+    return null;
+  }
+
+  return products[0].slug;
 }
 
 // =========================================
@@ -152,7 +202,7 @@ export default {
       }
     }
 
-    // Only GET and HEAD requests can resolve product URLs
+    // Product URLs
     if (
       request.method === "GET" ||
       request.method === "HEAD"
@@ -161,58 +211,63 @@ export default {
         .split("/")
         .filter(Boolean);
 
-      // Match a single-segment short URL
-      const isShortUrl =
-        segments.length === 1 &&
-        !segments[0].includes(".");
+      let productSlug = null;
 
-      if (isShortUrl) {
-        let slug;
+      try {
+        // New URL: /p/code-complete
+        if (
+          segments.length === 2 &&
+          segments[0] === "p"
+        ) {
+          const shortSlug = decodeURIComponent(segments[1]);
 
-        try {
-          slug = decodeURIComponent(segments[0]);
-        } catch {
-          return new Response("Invalid URL.", {
-            status: 400
-          });
+          productSlug =
+            await findProductByShortSlug(shortSlug);
         }
 
-        try {
-          const exists = await findPublishedProduct(slug);
+        // Old URL support: /full-product-slug
+        else if (
+          segments.length === 1 &&
+          !segments[0].includes(".")
+        ) {
+          const oldSlug = decodeURIComponent(segments[0]);
 
-          if (exists) {
-            const productUrl = new URL(
-              "/product",
-              url.origin
-            );
+          productSlug =
+            await findPublishedProduct(oldSlug);
+        }
 
-            productUrl.searchParams.set("slug", slug);
-
-            const productRequest = new Request(
-              productUrl.toString(),
-              request
-            );
-
-            return env.ASSETS.fetch(productRequest);
-          }
-
-        } catch (error) {
-          console.error(
-            "Short URL lookup failed:",
-            error
+        if (productSlug) {
+          const productUrl = new URL(
+            "/product",
+            url.origin
           );
 
-          return new Response(
-            "Unable to load this product right now.",
-            {
-              status: 503,
-              headers: {
-                "Content-Type": "text/plain; charset=utf-8",
-                "Cache-Control": "no-store"
-              }
+          productUrl.searchParams.set(
+            "slug",
+            productSlug
+          );
+
+          const productRequest = new Request(
+            productUrl.toString(),
+            request
+          );
+
+          return env.ASSETS.fetch(productRequest);
+        }
+
+      } catch (error) {
+        console.error("Product URL lookup failed:", error);
+
+        return new Response(
+          "Unable to load this product right now.",
+          {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8",
+              "Cache-Control": "no-store"
             }
-          );
-        }
+          }
+        );
       }
     }
 

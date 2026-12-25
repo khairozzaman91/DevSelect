@@ -14,30 +14,39 @@ const loading = document.querySelector("#product-loading");
 const errorBox = document.querySelector("#product-error");
 const detail = document.querySelector("#product-detail");
 
-// Get product slug from URL
+// =========================================
+// GET PRODUCT SLUG FROM URL
+// =========================================
+
 const params = new URLSearchParams(window.location.search);
 
 const pathSegments = window.location.pathname
   .split("/")
   .filter(Boolean);
 
-const lastPathSegment =
-  pathSegments[pathSegments.length - 1] || "";
-
 const isShortProductUrl =
-  lastPathSegment !== "product" &&
-  !lastPathSegment.includes(".") &&
-  pathSegments.length === 1;
+  pathSegments.length === 2 &&
+  pathSegments[0] === "p";
+
+const isOldProductUrl =
+  pathSegments.length === 1 &&
+  pathSegments[0] !== "product" &&
+  !pathSegments[0].includes(".");
 
 const slug = (
   params.get("slug") ||
   params.get("product") ||
-  (isShortProductUrl ? lastPathSegment : "")
+  (isShortProductUrl ? pathSegments[1] : "") ||
+  (isOldProductUrl ? pathSegments[0] : "")
 ).trim();
 
 // =========================================
 // SEO HELPERS
 // =========================================
+
+function createShortSlug(slug) {
+  return slug.split("-").slice(0, 2).join("-");
+}
 
 function setMetaAttribute(attribute, key, value) {
   if (!value) return;
@@ -83,16 +92,15 @@ function updateProductSEO(product) {
     `${name} | DevSelect`
   ).trim();
 
-  // Current product URL
+  const shortSlug = createShortSlug(product.slug);
+
   const pageUrl = new URL(
-    `/${encodeURIComponent(product.slug)}`,
+    `/p/${encodeURIComponent(shortSlug)}`,
     window.location.origin
   ).href;
 
-  // Page title
   document.title = title;
 
-  // Primary SEO
   setMetaAttribute(
     "name",
     "description",
@@ -105,7 +113,6 @@ function updateProductSEO(product) {
     "index, follow"
   );
 
-  // Canonical URL
   setCanonical(pageUrl);
 
   // Open Graph
@@ -140,9 +147,9 @@ function updateProductSEO(product) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": name,
-    "description": description,
-    "url": pageUrl
+    name,
+    description,
+    url: pageUrl
   };
 
   if (product.image_url) {
@@ -152,7 +159,7 @@ function updateProductSEO(product) {
   if (product.brand) {
     structuredData.brand = {
       "@type": "Brand",
-      "name": product.brand
+      name: product.brand
     };
   }
 
@@ -188,7 +195,6 @@ function showError(message) {
     errorBox.hidden = false;
   }
 
-  // Do not index unavailable product pages
   setMetaAttribute(
     "name",
     "robots",
@@ -296,8 +302,6 @@ function setupAffiliateButtons(product) {
 // =========================================
 
 function renderProduct(product) {
-
-  // Update SEO before displaying the product
   updateProductSEO(product);
 
   setText("detail-name", product.name);
@@ -317,7 +321,6 @@ function renderProduct(product) {
     categories[product.category] || "Product"
   );
 
-  // Product image
   const image = document.querySelector("#detail-image");
 
   if (image) {
@@ -332,7 +335,6 @@ function renderProduct(product) {
     }
   }
 
-  // Product information
   renderTextSection(
     "overview-section",
     "detail-overview",
@@ -345,20 +347,9 @@ function renderProduct(product) {
     product.why_recommend
   );
 
-  renderList(
-    "detail-features",
-    product.features
-  );
-
-  renderList(
-    "detail-pros",
-    product.pros
-  );
-
-  renderList(
-    "detail-cons",
-    product.cons
-  );
+  renderList("detail-features", product.features);
+  renderList("detail-pros", product.pros);
+  renderList("detail-cons", product.cons);
 
   renderTextSection(
     "who-section",
@@ -366,10 +357,7 @@ function renderProduct(product) {
     product.who_should_use
   );
 
-  renderList(
-    "detail-use",
-    product.use_cases
-  );
+  renderList("detail-use", product.use_cases);
 
   renderTextSection(
     "compatibility-section",
@@ -383,7 +371,6 @@ function renderProduct(product) {
     product.final_thoughts
   );
 
-  // Affiliate links and click tracking
   setupAffiliateButtons(product);
 
   if (loading) loading.hidden = true;
@@ -396,7 +383,6 @@ function renderProduct(product) {
 // =========================================
 
 async function loadProduct() {
-
   if (!isConfigured || !supabase) {
     showError(
       "Unable to connect to the product database."
@@ -412,12 +398,18 @@ async function loadProduct() {
   }
 
   try {
-    const { data, error } = await supabase
+    let query = supabase
       .from("products")
       .select("*")
-      .eq("slug", slug)
-      .eq("status", "published")
-      .maybeSingle();
+      .eq("status", "published");
+
+    if (isShortProductUrl) {
+      query = query.like("slug", `${slug}-%`);
+    } else {
+      query = query.eq("slug", slug);
+    }
+
+    const { data, error } = await query.limit(2);
 
     if (error) {
       console.error(
@@ -432,15 +424,19 @@ async function loadProduct() {
       return;
     }
 
-    if (!data) {
-      showError(
-        "Product could not be found."
-      );
-
+    if (!data || data.length === 0) {
+      showError("Product could not be found.");
       return;
     }
 
-    renderProduct(data);
+    if (data.length > 1) {
+      showError(
+        "This short URL matches multiple products."
+      );
+      return;
+    }
+
+    renderProduct(data[0]);
 
   } catch (error) {
     console.error(
