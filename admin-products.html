@@ -121,6 +121,33 @@
       color: var(--muted);
     }
 
+    /* Copy Link Button */
+
+    .copy-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 9px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-link-btn:hover {
+      opacity: 0.9;
+    }
+
+    .copy-link-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     @media (max-width: 600px) {
       .admin-products-page {
         width: calc(100% - 28px);

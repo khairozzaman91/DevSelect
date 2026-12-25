@@ -1,3 +1,4 @@
+
 import { supabase, isConfigured } from "./supabase.js";
 
 import {
@@ -16,10 +17,22 @@ const detail = document.querySelector("#product-detail");
 // Get product slug from URL
 const params = new URLSearchParams(window.location.search);
 
+const pathSegments = window.location.pathname
+  .split("/")
+  .filter(Boolean);
+
+const lastPathSegment =
+  pathSegments[pathSegments.length - 1] || "";
+
+const isShortProductUrl =
+  lastPathSegment !== "product" &&
+  !lastPathSegment.includes(".") &&
+  pathSegments.length === 1;
+
 const slug = (
   params.get("slug") ||
   params.get("product") ||
-  ""
+  (isShortProductUrl ? lastPathSegment : "")
 ).trim();
 
 // =========================================
@@ -71,12 +84,10 @@ function updateProductSEO(product) {
   ).trim();
 
   // Current product URL
-  const canonicalUrl = new URL(window.location.href);
-
-  canonicalUrl.search = "";
-  canonicalUrl.searchParams.set("slug", product.slug);
-
-  const pageUrl = canonicalUrl.href;
+  const pageUrl = new URL(
+    `/${encodeURIComponent(product.slug)}`,
+    window.location.origin
+  ).href;
 
   // Page title
   document.title = title;

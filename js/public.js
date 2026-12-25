@@ -1,3 +1,4 @@
+
 import { supabase, isConfigured } from "./supabase.js";
 
 import {
@@ -105,7 +106,7 @@ function renderProducts() {
 
     if (slug) {
       const productUrl = new URL(
-        "/product",
+        "/product.html",
         window.location.origin
       );
 

@@ -76,6 +76,19 @@ function getStatus(product) {
 }
 
 // --------------------------------------------------
+// Generate Short Product URL
+// --------------------------------------------------
+
+function getProductShareUrl(product) {
+  if (!product.slug) return "";
+
+  return new URL(
+    `/${encodeURIComponent(product.slug)}`,
+    window.location.origin
+  ).href;
+}
+
+// --------------------------------------------------
 // Render Products
 // --------------------------------------------------
 
@@ -178,6 +191,16 @@ function renderProducts() {
         </div>
 
         <div class="admin-product-actions">
+
+          ${product.status === "published" ? `
+            <button
+              type="button"
+              class="admin-edit-btn"
+              data-copy-link="${escapeHTML(String(product.id))}"
+            >
+              Copy Link
+            </button>
+          ` : ""}
 
           <button
             type="button"
@@ -292,6 +315,48 @@ async function loadClickCounts() {
 }
 
 // --------------------------------------------------
+// Copy Product Link
+// --------------------------------------------------
+
+async function copyProductLink(productId, button) {
+  const product = products.find(
+    item => String(item.id) === String(productId)
+  );
+
+  if (!product || product.status !== "published") {
+    alert("Published product link is unavailable.");
+    return;
+  }
+
+  const productUrl = getProductShareUrl(product);
+
+  if (!productUrl) {
+    alert("Product URL is unavailable.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(productUrl);
+
+    const originalText = button.textContent;
+
+    button.textContent = "Copied!";
+
+    setTimeout(() => {
+      button.textContent = originalText;
+    }, 1500);
+
+  } catch (error) {
+    console.error("Copy link error:", error);
+
+    window.prompt(
+      "Copy this product link:",
+      productUrl
+    );
+  }
+}
+
+// --------------------------------------------------
 // Remove Product Image
 // --------------------------------------------------
 
@@ -375,6 +440,16 @@ async function deleteProduct(productId) {
 productList?.addEventListener("click", async event => {
   const editButton = event.target.closest("[data-edit]");
   const deleteButton = event.target.closest("[data-delete]");
+  const copyButton = event.target.closest("[data-copy-link]");
+
+  if (copyButton) {
+    await copyProductLink(
+      copyButton.dataset.copyLink,
+      copyButton
+    );
+
+    return;
+  }
 
   if (editButton) {
     const productId = editButton.dataset.edit;

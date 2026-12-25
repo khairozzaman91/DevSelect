@@ -263,7 +263,7 @@ async function removeStorageImage(imagePath) {
     }
   } catch (error) {
     console.error(
-      "Image removal error:",
+      "Image cleanup error:",
       error
     );
   }
@@ -302,6 +302,47 @@ function setFeaturedValue(value) {
 }
 
 // --------------------------------------------------
+// Generate Unique Product Slug
+// --------------------------------------------------
+
+async function generateUniqueSlug(name, excludeId = null) {
+  const baseSlug = slugify(name);
+
+  if (!baseSlug) {
+    throw new Error(
+      "Please enter a valid product name."
+    );
+  }
+
+  let candidate = baseSlug;
+  let counter = 2;
+
+  while (true) {
+    let query = supabase
+      .from("products")
+      .select("id")
+      .eq("slug", candidate);
+
+    if (excludeId) {
+      query = query.neq("id", excludeId);
+    }
+
+    const { data, error } = await query.maybeSingle();
+
+    if (error) {
+      throw error;
+    }
+
+    if (!data) {
+      return candidate;
+    }
+
+    candidate = `${baseSlug}-${counter}`;
+    counter++;
+  }
+}
+
+// --------------------------------------------------
 // Build Product Payload
 // --------------------------------------------------
 
@@ -318,7 +359,7 @@ function buildPayload(status, image) {
   const name = getValue("name");
 
   payload.name = name;
-  payload.slug = slugify(name);
+  payload.slug = currentProduct?.slug || slugify(name);
 
   payload.image_url = image.url;
   payload.image_path = image.path;
@@ -515,6 +556,12 @@ async function saveProduct(status) {
       uploadedImage
     );
 
+    // Generate a unique slug for every product.
+    payload.slug = await generateUniqueSlug(
+      name,
+      editingProductId
+    );
+
     let result;
 
     if (editingProductId) {
@@ -559,7 +606,9 @@ async function saveProduct(status) {
         "success"
       );
 
-      window.location.href = "index.html";
+      window.location.href =
+        "admin-products.html?status=published";
+
       return;
     }
 

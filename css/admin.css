@@ -934,3 +934,24 @@
 .stat-card strong {
   color: var(--orange);
 }
+
+/* Admin Product Copy Link */
+
+.copy-link-btn {
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  padding: 9px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.copy-link-btn:hover {
+  opacity: 0.9;
+}
+
+.copy-link-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
