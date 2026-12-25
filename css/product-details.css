@@ -92,12 +92,13 @@
 }
 
 .detail-prose {
-  max-width: 75ch;
   color: #2F4050;
-  font-size: 17px;
-  line-height: 1.8;
+  font-size: 16.5px;
+  line-height: 1.85;
   white-space: pre-line;
   overflow-wrap: anywhere;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .detail-list {
@@ -108,8 +109,10 @@
 
 .detail-list li {
   position: relative;
-  padding-left: 24px;
-  color: var(--muted);
+  padding-left: 26px;
+  color: #2F4050;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .detail-list li::before {
