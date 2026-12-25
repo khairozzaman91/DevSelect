@@ -11,8 +11,6 @@
 
 @media (max-width: 1100px) {
 
-  /* ADMIN */
-
   .admin-page {
     width: calc(100% - 40px);
   }
@@ -62,6 +60,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* RECENTLY PUBLISHED */
+
+  .admin-recent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
 }
 
 
@@ -95,20 +99,7 @@
 
 
 /* =========================================
-   4. DASHBOARD TABLET — 800px
-========================================= */
-
-@media (max-width: 800px) {
-
-  .admin-recent-grid {
-    grid-template-columns: minmax(0, 560px);
-  }
-
-}
-
-
-/* =========================================
-   5. FORM TABLET — 700px
+   4. FORM TABLET — 700px
 ========================================= */
 
 @media (max-width: 700px) {
@@ -158,7 +149,7 @@
 
 
 /* =========================================
-   6. MOBILE — 650px
+   5. MOBILE — 650px
 ========================================= */
 
 @media (max-width: 650px) {
@@ -166,7 +157,6 @@
   body {
     font-size: 14px;
   }
-
 
   /* HEADER */
 
@@ -187,7 +177,6 @@
   .site-header nav a {
     font-size: 12px;
   }
-
 
   /* HERO */
 
@@ -210,7 +199,6 @@
     font-size: 10px;
   }
 
-
   /* SECTIONS */
 
   .section,
@@ -228,7 +216,6 @@
   .section-heading h2 {
     font-size: 29px;
   }
-
 
   /* CATEGORIES */
 
@@ -251,7 +238,6 @@
     font-size: 11px;
   }
 
-
   /* TOOLBAR */
 
   .toolbar {
@@ -267,7 +253,6 @@
   .search-box {
     width: 100%;
   }
-
 
   /* PRODUCTS */
 
@@ -289,7 +274,6 @@
     font-size: 18px;
   }
 
-
   /* NEWSLETTER */
 
   .newsletter-band {
@@ -304,7 +288,6 @@
   .newsletter-band h2 {
     font-size: 27px;
   }
-
 
   /* PRODUCT DETAILS */
 
@@ -335,7 +318,6 @@
     padding: 21px;
   }
 
-
   /* STATIC PAGES */
 
   .static-page {
@@ -347,7 +329,6 @@
     font-size: 36px;
   }
 
-
   /* ADMIN */
 
   .admin-page {
@@ -358,7 +339,6 @@
   .admin-card {
     padding: 18px;
   }
-
 
   /* FOOTER */
 
@@ -385,7 +365,7 @@
 
 
 /* =========================================
-   7. ADMIN MOBILE — 550px
+   6. ADMIN MOBILE — 550px
 ========================================= */
 
 @media (max-width: 550px) {
@@ -401,7 +381,6 @@
     width: calc(100% - 28px);
     margin-top: 25px;
   }
-
 
   /* ADMIN FORM */
 
@@ -426,39 +405,41 @@
     width: 100%;
   }
 
-
   /* ADMIN CATEGORY */
 
   .admin-category-grid {
     grid-template-columns: 1fr;
   }
 
-
   /* RECENTLY PUBLISHED */
 
+  .admin-recent-section {
+    width: 100%;
+    padding: 18px;
+    box-sizing: border-box;
+  }
+
   .admin-recent-grid {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
+    gap: 16px;
   }
 
-  .admin-section-title {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .admin-recent-section {
-    padding: 18px;
+  .admin-recent-card {
+    width: 100%;
+    min-width: 0;
   }
 
   .admin-recent-image {
-    height: 280px;
-    min-height: 280px;
-    padding: 16px;
+    height: 180px;
+    min-height: 180px;
+    padding: 12px;
   }
 
   .admin-recent-content {
-    padding: 20px;
-    gap: 14px;
+    padding: 16px;
+    gap: 12px;
   }
 
   .admin-recent-content h3 {
@@ -469,6 +450,10 @@
     padding-top: 12px;
   }
 
+  .admin-section-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 
   /* ADMIN PRODUCT LIST */
 
@@ -493,7 +478,7 @@
 
 
 /* =========================================
-   8. SMALL ADMIN MOBILE — 520px
+   7. SMALL ADMIN MOBILE — 520px
 ========================================= */
 
 @media (max-width: 520px) {
@@ -537,7 +522,6 @@
     flex: 1;
     padding: 10px;
   }
-
 
   /* ADMIN FORM */
 
@@ -587,7 +571,6 @@
     padding: 14px;
   }
 
-
   /* DASHBOARD */
 
   .admin-dashboard-welcome {
@@ -600,8 +583,7 @@
     width: 100%;
   }
 
-  .admin-category-grid,
-  .admin-recent-grid {
+  .admin-category-grid {
     grid-template-columns: 1fr;
   }
 
@@ -617,7 +599,7 @@
 
 
 /* =========================================
-   9. SMALL MOBILE — 380px
+   8. SMALL MOBILE — 380px
 ========================================= */
 
 @media (max-width: 380px) {
@@ -635,13 +617,11 @@
     padding-bottom: 5px;
   }
 
-
   /* HERO */
 
   .hero h1 {
     font-size: 35px;
   }
-
 
   /* CATEGORY */
 

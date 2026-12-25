@@ -359,7 +359,6 @@ async function saveProduct(event) {
       throw result.error;
     }
 
-    // Remove previous image only after database save succeeds.
     if (
       oldImagePath &&
       uploadedImagePath &&
@@ -495,8 +494,7 @@ function renderRecentlyPublished() {
     .sort((a, b) => {
       return new Date(b.created_at || 0) -
         new Date(a.created_at || 0);
-    })
-    .slice(0, 4);
+    });
 
   if (!recentProducts.length) {
     container.innerHTML = `
@@ -509,49 +507,44 @@ function renderRecentlyPublished() {
     return;
   }
 
-  container.innerHTML = `
-    <div class="admin-recent-grid">
+  container.innerHTML = recentProducts.map(product => `
+    <article class="admin-recent-card">
 
-      ${recentProducts.map(product => `
-        <article class="admin-recent-card">
+      ${
+        product.image_url
+          ? `
+            <img
+              class="admin-recent-image"
+              src="${escapeHTML(product.image_url)}"
+              alt="${escapeHTML(product.name || "Product image")}"
+              loading="lazy"
+            >
+          `
+          : `
+            <div class="admin-recent-placeholder">
+              No image
+            </div>
+          `
+      }
 
-          ${
-            product.image_url
-              ? `
-                <img
-                  src="${escapeHTML(product.image_url)}"
-                  alt="${escapeHTML(product.name || "Product image")}"
-                  loading="lazy"
-                >
-              `
-              : `
-                <div class="admin-recent-placeholder">
-                  No image
-                </div>
-              `
-          }
+      <div class="admin-recent-content">
 
-          <div class="admin-recent-info">
+        <span class="admin-recent-category">
+          ${escapeHTML(product.category || "Uncategorized")}
+        </span>
 
-            <span class="admin-recent-category">
-              ${escapeHTML(product.category || "Uncategorized")}
-            </span>
+        <h3>
+          ${escapeHTML(product.name || "")}
+        </h3>
 
-            <h3>
-              ${escapeHTML(product.name || "")}
-            </h3>
+        <span class="admin-product-status published">
+          Published
+        </span>
 
-            <span class="admin-product-status published">
-              Published
-            </span>
+      </div>
 
-          </div>
-
-        </article>
-      `).join("")}
-
-    </div>
-  `;
+    </article>
+  `).join("");
 }
 
 // --------------------------------------------------
