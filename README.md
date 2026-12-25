@@ -78,7 +78,7 @@ Only authorized administrators can access this dashboard.
 Open the Admin Dashboard:
 
 ```text
-https://devselect.khairozzaman91.workers.dev/admin.html
+https://devselect.devhubs.workers.dev/admin.html
 ```
 
 Enter the authorized administrator email and password, then click **Login**.
@@ -225,7 +225,7 @@ http://localhost:5500/admin.html
 
 **Production Website:**
 
-https://devselect.khairozzaman91.workers.dev
+https://devselect.devhubs.workers.dev
 
 **GitHub Repository:**
 

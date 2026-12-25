@@ -1,5 +1,5 @@
 
-const SITE_URL = "https://devselect.khairozzaman91.workers.dev";
+const SITE_URL = "https://devselect.devhubs.workers.dev";
 
 const SUPABASE_URL =
   "https://tcvzpqluucnpguullayb.supabase.co";
