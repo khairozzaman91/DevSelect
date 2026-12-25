@@ -108,33 +108,34 @@
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 43px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
 }
 
 .category-card {
   min-width: 0;
-  min-height: 135px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 7px;
-  padding: 21px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 2px;
+  align-content: center;
+  align-items: center;
+  padding: 14px 16px;
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 13px;
+  border-radius: 12px;
   text-align: left;
   transition: all .22s ease;
 }
 
 .category-icon,
 .category-card > span {
+  grid-row: 1 / span 2;
   color: var(--orange);
-  font-size: 25px;
-  line-height: 1.2;
+  font-size: 22px;
+  line-height: 1;
 }
 
 .category-card b {
